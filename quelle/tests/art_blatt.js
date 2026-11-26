@@ -36,6 +36,9 @@ const js = fs.readdirSync(path.join(__dirname, '..', 'src', 'js')).filter(f => /
       Object.values(DEKO).forEach(d => cell(dekoSvg(d.id), d.name, 150));
     } else if (m === 'mythen') {
       Object.values(MYTH).forEach(d => cell(mythSvg(d.id), d.name, gr || 230));
+    } else if (m === 'mund') {
+      document.head.insertAdjacentHTML('beforeend', '<style>.mund{display:inline}</style>');
+      const pal = PAL.blau; ART.arten.forEach(art => [1, 2, 3].forEach(st => cell(ART.figur(art, pal, null, art, st), art + ' ' + st, gr || 120)));
     } else if (m === 'abzeichen') {
       Object.values(BADGES).forEach(d => cell(badgeSvg(d.id, true), d.name, 150));
     }

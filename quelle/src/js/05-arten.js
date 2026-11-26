@@ -6,6 +6,17 @@ const ART = (() => {
   const T = (d, w, fill) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 10}"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${w}"/>`;   // Röhre mit Kontur
   // Augen: offen (.auf) und als geschlossener Bogen (.zu, ohne CSS unsichtbar). Schläft ein Freund im Riff (.schlaf), zeigt das CSS nur den Bogen.
   const zuBogen = (x, y, r) => `<path class="zu" display="none" d="M${+(x - r * 0.85).toFixed(1)} ${y + 1} Q${x} ${+(y + 1 + r * 0.8).toFixed(1)} ${+(x + r * 0.85).toFixed(1)} ${y + 1}" fill="none" stroke-width="4.5"/>`;
+  const mundSvg = hd => {                                          // offener Mund (.mund, ohne CSS unsichtbar): erscheint beim Essen, Gähnen und Blubbern
+    if (!hd || hd.chin == null || hd.ey == null) return '';
+    const cy = hd.ey + (hd.chin - hd.ey) * 0.5, rx = Math.max(7, (hd.cw || 40) * 0.2), ry = rx * 0.8;
+    return `<g class="mund" display="none"><ellipse cx="${hd.x}" cy="${+cy.toFixed(1)}" rx="${+rx.toFixed(1)}" ry="${+ry.toFixed(1)}" fill="#7A2437" stroke-width="4"/><ellipse cx="${hd.x}" cy="${+(cy + ry * 0.45).toFixed(1)}" rx="${+(rx * 0.55).toFixed(1)}" ry="${+(ry * 0.38).toFixed(1)}" fill="#FF8FA8" stroke="none"/></g>`;
+  };
+  const KOPFZUB = ['krone', 'piraten', 'zylinder', 'maske', 'kopfhoerer'];          // Zubehör auf dem Kopf: dann keine Weihnachtsmütze
+  const muetzeSvg = (h, zub) => {                                   // Weihnachtsmütze (.muetze, ohne CSS unsichtbar): im Riff während der Adventszeit
+    if (!h || h.top == null || !h.r || (zub && KOPFZUB.indexOf(zub) >= 0)) return '';
+    const s = h.r / 56;
+    return `<g class="muetze" display="none" transform="translate(${h.x} ${+(h.top + 8 * s).toFixed(1)}) rotate(-12) scale(${s.toFixed(3)})"><path d="M-32 4C-28 -22 -4 -46 26 -40C16 -30 12 -14 30 4Z" fill="#E5484D"/><rect x="-36" y="-4" width="72" height="13" rx="6.5" fill="#fff"/><circle cx="28" cy="-41" r="8.5" fill="#F1E6F7"/><path d="M24 -44a4 4 0 0 1 4 -3" fill="none" stroke="#fff" stroke-width="2.5"/></g>`;
+  };
   const eye = (x, y, r = 9, dx = 1.5) => `<g class="aug"><g class="auf"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x + dx}" cy="${y + 1}" r="${r * 0.62}" fill="${INK}" stroke="none"/><circle cx="${x + dx + r * 0.22}" cy="${y - r * 0.2}" r="${r * 0.24}" fill="#fff" stroke="none"/></g>${zuBogen(x, y, r)}</g>`;
   const cheek = (x, y, rx = 9, ry = 6) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#FF8FA8" opacity=".62" stroke="none"/>`;
   const smile = (x, y, w = 9, d = 8) => `<path d="M${x - w} ${y} Q${x} ${y + d} ${x + w} ${y}" fill="none" stroke-width="4"/>`;
@@ -246,12 +257,12 @@ const ART = (() => {
     const neu = stufe > 1 && evoArten[art] && evoArten[art][stufe];
     if (neu) {                                                    // eigener Körper für diese Stufe
       const a = neu({ ...pal, id: fid }), au = evoAura(stufe, pal, fid), m = stufe === 3 ? 12 : 6;
-      const koerper = a.svg + (zub && acc[zub] ? acc[zub](a.hd) : '');
+      const koerper = a.svg + mundSvg(a.hd) + (zub && acc[zub] ? acc[zub](a.hd) : '') + muetzeSvg(a.hd, zub);
       return `<svg class="fig s${stufe}" viewBox="${-m} ${-m} ${200 + 2 * m} ${200 + 2 * m}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${au.defs}</defs>${au.aura}${wrap(a.rot ? `<g transform="${a.rot}">${koerper}</g>` : koerper)}${wrap(au.vorn)}</svg>`;
     }
     const a = arten[art]({ ...pal, id: fid });                    // Stufe 1
     const z = zub && acc[zub] ? acc[zub](a.hd) : '';
-    return `<svg class="fig" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${wrap(a.svg + z)}</svg>`;
+    return `<svg class="fig" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${wrap(a.svg + mundSvg(a.hd) + z + muetzeSvg(a.hd, zub))}</svg>`;
   }
   return { figur, arten: Object.keys(arten), zubehoer: ZUBEHOER, T, eye, star, wrap, evo: evoArten, kit: { T, eye, cheek, smile, shine, star, zahn, wrap, mix, funkel, sym, klinge, brauen, augeA, welle, stacheln } };
 })();

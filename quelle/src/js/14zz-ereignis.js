@@ -1,12 +1,12 @@
 'use strict';
 // ---------- Überraschungs-Ereignisse im Riff: ganz selten ein kleines Geschicklichkeitsspiel mit Bonus ----------
-// Ein goldener Stern taucht im Wasser auf (höchstens einmal am Tag, nach mindestens 90 s im Riff, Würfel alle 10 s mit 1,2 % Chance, also etwa alle 15–30 Minuten im Riff
-// einmal, im Schnitt viel seltener). Antippen öffnet eine Karte mit den Regeln, „Los!“ startet 12 Sekunden Spiel:
+// Ein goldener Stern taucht im Wasser auf (höchstens einmal am Tag, nach mindestens 60 s im Riff, Würfel alle 10 s mit 2 % Chance
+// einmal, im Schnitt viel seltener). Antippen öffnet eine Karte mit den Regeln, „Los!“ startet 30 Sekunden Spiel:
 //   Blasenregen      – leuchtende Blasen antippen, bevor sie oben ankommen; goldene zählen 3, Seeigel kosten 2 Punkte
 //   Goldener Krebs   – ein goldener Krebs flitzt über den Sand; je öfter man ihn trifft, desto schneller wird er
-// Bonus nach Sternen (0–3): 1 / 2 / 4 / 6 Perlen, bei 3 Sternen zusätzlich 3 Korallenfunken. Bewusst klein, damit die Perlen aus den Lektionen ihren Wert behalten.
+// Bonus nach Sternen (0–3): 1 / 3 / 5 / 8 Perlen, bei 3 Sternen zusätzlich 4 Korallenfunken. Bewusst klein, damit die Perlen aus den Lektionen ihren Wert behalten.
 // Abschalten: Ich → Einstellungen → „Überraschungen im Riff“ (u.set.ereignisse = false).
-const EREIGNIS = { chance: 0.012, takt: 10, minSek: 90, dauer: 12, perlen: [1, 2, 4, 6], funken: [0, 0, 0, 3], sterne: { blasen: [10, 20, 30], krebs: [4, 8, 12] } };
+const EREIGNIS = { chance: 0.02, takt: 10, minSek: 60, dauer: 30, perlen: [1, 3, 5, 8], funken: [0, 0, 0, 4], sterne: { blasen: [25, 50, 75], krebs: [10, 20, 30] } };
 const ereignisSterne = (spiel, punkte) => EREIGNIS.sterne[spiel].filter(s => punkte >= s).length;
 let EG = null;                                                      // laufendes Ereignis: { spiel, phase: intro | laeuft | ende, punkte, … }
 

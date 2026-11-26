@@ -14,12 +14,12 @@ const check = (n, c, e) => { if (c) ok++; else { bad++; console.log('FEHLER:', n
   await t.warte(800);
 
   // ---------- Seltenheit und Bedingungen ----------
-  check('Bewusst selten: höchstens 2 % Chance je Würfel, Würfel höchstens alle 10 s, mindestens 90 s im Riff', (await ev('EREIGNIS.chance <= 0.02 && EREIGNIS.takt >= 10 && EREIGNIS.minSek >= 90')) === true);
-  check('Bonus bleibt klein: höchstens 6 Perlen und 3 Funken', (await ev('Math.max(...EREIGNIS.perlen) <= 6 && Math.max(...EREIGNIS.funken) <= 3')) === true);
+  check('Selten: höchstens 3 % Chance je Würfel, Würfel höchstens alle 10 s, mindestens 60 s im Riff, Spiele mindestens 30 s lang', (await ev('EREIGNIS.chance <= 0.03 && EREIGNIS.takt >= 10 && EREIGNIS.minSek >= 60 && EREIGNIS.dauer >= 30')) === true);
+  check('Bonus bleibt klein: höchstens 8 Perlen und 4 Funken', (await ev('Math.max(...EREIGNIS.perlen) <= 8 && Math.max(...EREIGNIS.funken) <= 4')) === true);
   const wuerfeln = (rand, akku = 999) => ev(`(() => { const u = cur(); delete u.riff.ereTag; ereignisTokenWeg(); EG = null; window.__r0 = window.__r0 || rand; rand = () => ${rand}; LEBEN.ereAkku = ${akku}; LEBEN.ereT = 0; lebenEreignisSchritt(u, 0.1); rand = window.__r0; return !!LEBEN.ereToken; })()`);
-  check('Zu früh im Riff (unter 90 s): kein Stern', (await wuerfeln(0.0001, 30)) === false);
+  check('Zu früh im Riff (unter 60 s): kein Stern', (await wuerfeln(0.0001, 30)) === false);
   check('Schlechter Wurf (Zufall 0,5): kein Stern', (await wuerfeln(0.5)) === false);
-  check('Guter Wurf nach 90 s: goldener Stern erscheint', (await wuerfeln(0.0001)) === true);
+  check('Guter Wurf nach 60 s: goldener Stern erscheint', (await wuerfeln(0.0001)) === true);
   check('Stern ist ein antippbarer Knopf im Wasser', !!(await page.$('#buehne .ereignisstern[data-a="ereignisStart"]')));
   check('Höchstens einmal am Tag (Tag ist verbraucht)', (await ev(`(() => { const u = cur(); ereignisTokenWeg(); LEBEN.ereAkku = 999; LEBEN.ereT = 0; window.__r0 = rand; rand = () => 0.0001; lebenEreignisSchritt(u, 0.1); rand = window.__r0; return !LEBEN.ereToken && u.riff.ereTag === heute(); })()`)) === true);
   check('Abgeschaltet: kein Stern', await ev(`(() => { const u = cur(); delete u.riff.ereTag; u.set.ereignisse = false; ereignisTokenWeg(); LEBEN.ereAkku = 999; LEBEN.ereT = 0; window.__r0 = rand; rand = () => 0.0001; lebenEreignisSchritt(u, 0.1); rand = window.__r0; const r = !LEBEN.ereToken; u.set.ereignisse = true; return r; })()`));
@@ -47,9 +47,9 @@ const check = (n, c, e) => { if (c) ok++; else { bad++; console.log('FEHLER:', n
   const perl0 = await ev('cur().perlen');
   // Bot: tippt alle normalen und goldenen Blasen, nie Seeigel
   const bot1 = `Array.from(document.querySelectorAll('.eblase.normal, .eblase.gold')).forEach(e => e.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })))`;
-  const r1 = await spiele('blasen', bot1, 15000);
+  const r1 = await spiele('blasen', bot1, 36000);
   check('Blasenregen: fehlerloser Spieler erreicht 3 Sterne', r1.sterne === 3, r1);
-  check('Blasenregen: Bonus 6 Perlen und 3 Korallenfunken gutgeschrieben', (await ev('cur().perlen')) === perl0 + 6 && (await ev('cur().funken')) === 3, r1);
+  check('Blasenregen: Bonus 8 Perlen und 4 Korallenfunken gutgeschrieben', (await ev('cur().perlen')) === perl0 + 8 && (await ev('cur().funken')) === 4, r1);
   await t.bild('e4-blasen-ende');
   check('Ergebnis-Karte mit Sternen und „Toll!“', !!(await page.$('.ekarte .sterne3')) && !!(await page.$('.ekarte [data-a="ereignisZu"]')));
   check('Statistik und Abzeichen „Glückspilz“ und „Riff-Akrobat“', (await ev('cur().stats.ereignisse')) === 1 && (await ev('!!cur().badges.ereignis1 && !!cur().badges.ereignis3')) === true);
@@ -58,7 +58,7 @@ const check = (n, c, e) => { if (c) ok++; else { bad++; console.log('FEHLER:', n
 
   // Seeigel kosten Punkte, Nichtstun gibt nur den Trostbonus
   const perl1 = await ev('cur().perlen');
-  const r2 = await spiele('blasen', `1`, 14500);
+  const r2 = await spiele('blasen', `1`, 36000);
   check('Blasenregen ohne Tippen: 0 Sterne, nur 1 Perle Trost', r2.sterne === 0 && r2.perlen === 1 && (await ev('cur().perlen')) === perl1 + 1, r2);
   await page.click('.ekarte [data-a="ereignisZu"]'); await t.warte(200);
   const igel = await ev(`(() => { EG = null; $('#ereignis') && $('#ereignis').remove(); return null; })()`);
@@ -67,13 +67,13 @@ const check = (n, c, e) => { if (c) ok++; else { bad++; console.log('FEHLER:', n
   // ---------- Spiel 2: Goldener Krebs ----------
   const perl2 = await ev('cur().perlen');
   const bot2 = `(() => { const k = document.querySelector('.ekrebs'); if (k) k.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 300, clientY: 300 })); })()`;
-  const r3 = await spiele('krebs', bot2, 15000);
-  check('Goldener Krebs: viele Treffer = 3 Sterne, Bonus gutgeschrieben', r3.sterne === 3 && (await ev('cur().perlen')) === perl2 + 6, r3);
+  const r3 = await spiele('krebs', bot2, 36000);
+  check('Goldener Krebs: viele Treffer = 3 Sterne, Bonus gutgeschrieben', r3.sterne === 3 && (await ev('cur().perlen')) === perl2 + 8, r3);
   await t.bild('e4-krebs-ende');
   await page.click('.ekarte [data-a="ereignisZu"]'); await t.warte(200);
 
   // ---------- Sterne-Schwellen ----------
-  check('Sterne-Schwellen: Blasen 9/10/20/30, Krebs 3/4/8/12', (await ev(`[ereignisSterne('blasen', 9), ereignisSterne('blasen', 10), ereignisSterne('blasen', 20), ereignisSterne('blasen', 30), ereignisSterne('krebs', 3), ereignisSterne('krebs', 4), ereignisSterne('krebs', 8), ereignisSterne('krebs', 12)].join()`)) === '0,1,2,3,0,1,2,3');
+  check('Sterne-Schwellen: Blasen 24/25/50/75, Krebs 9/10/20/30', (await ev(`[ereignisSterne('blasen', 24), ereignisSterne('blasen', 25), ereignisSterne('blasen', 50), ereignisSterne('blasen', 75), ereignisSterne('krebs', 9), ereignisSterne('krebs', 10), ereignisSterne('krebs', 20), ereignisSterne('krebs', 30)].join()`)) === '0,1,2,3,0,1,2,3');
 
   // ---------- Einstellung in „Ich“ ----------
   await ev(`gehe('ich')`); await t.warte(500);

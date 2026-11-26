@@ -771,6 +771,92 @@ body.riffvoll .riffbuehne{border-radius:0;border-width:0;box-shadow:none}
 .ekrebs svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 12px rgba(255,200,60,.95)) drop-shadow(0 6px 6px rgba(0,0,0,.25))}
 .ekrebs.treffer svg{animation:ereTreffer .3s ease-out}
 @keyframes ereTreffer{0%{filter:brightness(1.8) drop-shadow(0 0 20px #fff)}100%{filter:drop-shadow(0 0 12px rgba(255,200,60,.95))}}
+
+/* ---------- Bewegte Pflanzen und Gegenstände (V04): jeder Halm und Arm wiegt sich einzeln ---------- */
+.dk .halm{transform-box:fill-box;transform-origin:50% 100%;animation:halmWiegen 3.8s ease-in-out infinite alternate}
+.dk .halm.h2{animation-duration:4.7s;animation-delay:-1.3s}
+.dk .halm.h3{animation-duration:3.3s;animation-delay:-2.1s}
+.dk .halm.h4{animation-duration:4.1s;animation-delay:-.7s}
+.dk .halm.h5{animation-duration:5.2s;animation-delay:-2.9s}
+.ritem.deko.d-kelp .dk .halm,.ritem.deko.d-seegraswiese .dk .halm{animation-name:halmWiegenGross}
+@keyframes halmWiegen{from{transform:rotate(-6deg) skewX(-5deg)}to{transform:rotate(7deg) skewX(6deg)}}
+@keyframes halmWiegenGross{from{transform:rotate(-9deg) skewX(-7deg)}to{transform:rotate(10deg) skewX(8deg)}}
+.dk .arm{transform-box:fill-box;transform-origin:50% 100%;animation:armWiegen 1.9s ease-in-out infinite alternate}
+@keyframes armWiegen{from{transform:rotate(-7deg) scaleY(.97)}to{transform:rotate(8deg) scaleY(1.04)}}
+.dk .glint{transform-box:fill-box;transform-origin:50% 50%;animation:glintBlitz 3.6s ease-in-out infinite}
+@keyframes glintBlitz{0%,60%,100%{transform:scale(0) rotate(0);opacity:0}70%{transform:scale(1.2) rotate(40deg);opacity:1}82%{transform:scale(.8) rotate(80deg);opacity:.9}90%{opacity:0}}
+.riffbuehne.nacht .ritem.deko.d-hoehle .dk .augen{animation:none !important;transform:scaleY(.07);transition:transform 1.4s}
+
+/* Kulissenstücke und neue Gegenstände: Lava glüht, Runen pulsieren, Flagge winkt, Treibholz und Muscheln wiegen sich */
+.ritem.deko.kulisse svg{filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
+.dk .lava{animation:lavaFuell 2.4s ease-in-out infinite alternate}
+.dk .lava.s{animation-name:lavaStrich}
+@keyframes lavaFuell{from{fill:#FF7A3D}to{fill:#FFC04D}}
+@keyframes lavaStrich{from{stroke:#FF7A3D}to{stroke:#FFD060}}
+.dk .rune{animation:runePuls 3.2s ease-in-out infinite alternate}
+@keyframes runePuls{from{stroke:#4FC7E0;stroke-opacity:.55}to{stroke:#D4FFFF;stroke-opacity:1}}
+.dk .fahne{transform-box:fill-box;transform-origin:50% 100%;animation:fahneWinken 2.6s ease-in-out infinite}
+@keyframes fahneWinken{0%,100%{transform:rotate(0)}40%{transform:rotate(-9deg)}60%{transform:rotate(12deg)}}
+.ritem.deko.d-treibholz .dr{animation:schaukeln 5.2s ease-in-out infinite alternate}
+.ritem.deko.d-seeigel .dr{animation:pulsLeicht 4.2s ease-in-out infinite}
+.ritem.deko.d-muschelbank .dr{animation:schwankenLeicht 6s ease-in-out infinite alternate}
+.ritem.deko.d-steinturm .dr{transform-origin:50% 100%;animation:schwankenLeicht 7s ease-in-out infinite alternate}
+.ritem.deko.d-briefkasten .dr{transform-origin:50% 100%;animation:schwankenLeicht 5s ease-in-out infinite alternate}
+.ritem.deko.d-vulkan .dr,.ritem.deko.d-riffwand .dr,.ritem.deko.d-saeulenruine .dr{animation:none}
+
+/* Mund: Kauen, Gähnen, Blasen pusten; Sprung aus dem Wasser */
+.mund{transform-box:fill-box;transform-origin:50% 25%}
+.fx.isst .mund,.fx.gaehnt .mund,.fx.blubbert .mund{display:inline}
+.fx.isst .mund{animation:mundKauen .32s ease-in-out infinite}
+.fx.gaehnt .mund{animation:mundGaehnen 1.5s ease-in-out forwards}
+.fx.blubbert .mund{animation:mundBlubb .9s ease-out forwards}
+.fx.isst{animation:fxKau .32s ease-in-out infinite}
+@keyframes mundKauen{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+@keyframes mundGaehnen{0%{transform:scale(.3)}25%{transform:scale(1.5,1.7)}75%{transform:scale(1.5,1.7)}100%{transform:scale(.3)}}
+@keyframes mundBlubb{0%{transform:scale(.4)}40%{transform:scale(.9)}100%{transform:scale(.4)}}
+@keyframes fxKau{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.96)}}
+.fx.f-bogen{animation:fxBogen 1.3s ease-in-out}
+@keyframes fxBogen{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-75%) rotate(-30deg)}60%{transform:translateY(-60%) rotate(150deg) scale(1.05)}85%{transform:translateY(-10%) rotate(330deg)}100%{transform:translateY(0) rotate(360deg)}}
+
+/* ---------- Advent und Weihnachten ---------- */
+.riffbuehne.advent .ritem.fig .muetze{display:inline}
+.riffbuehne.kerzen-1 .d-adventskranz .leuchte.f1,
+.riffbuehne.kerzen-2 .d-adventskranz .leuchte.f1,.riffbuehne.kerzen-2 .d-adventskranz .leuchte.f2,
+.riffbuehne.kerzen-3 .d-adventskranz .leuchte.f1,.riffbuehne.kerzen-3 .d-adventskranz .leuchte.f2,.riffbuehne.kerzen-3 .d-adventskranz .leuchte.f3,
+.riffbuehne.kerzen-4 .d-adventskranz .leuchte{display:inline}
+.dk .leuchte{transform-box:fill-box;transform-origin:50% 50%;animation:perleLeuchten 2.2s ease-in-out infinite alternate}
+@keyframes perleLeuchten{from{opacity:.75;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+.dk .licht{animation:lichtFunkeln 1.6s ease-in-out infinite alternate}
+@keyframes lichtFunkeln{from{opacity:.35}to{opacity:1}}
+.dk .spitze{transform-box:fill-box;transform-origin:50% 50%;animation:pulsLeicht 2.6s ease-in-out infinite}
+.dk .kugel{transform-box:fill-box;transform-origin:50% 50%}
+.dk .glitzer-k{animation:kugelGlitzer 3.4s ease-in-out infinite}
+@keyframes kugelGlitzer{0%{transform:translate(0,-4px);opacity:0}20%{opacity:1}60%{transform:translate(5px,10px)}100%{transform:translate(-3px,22px);opacity:0}}
+.riffbuehne.nacht .ritem.deko.d-weihnachtsbaum svg,.riffbuehne.nacht .ritem.deko.d-adventskranz svg{filter:drop-shadow(0 0 10px rgba(255,214,120,.7))}
+.ritem.aufbau .dr{transform-origin:50% 100%;animation:baumWachsen 2s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes baumWachsen{from{transform:scale(.2,0)}to{transform:none}}
+.ritem.aufbau .kugel{animation:kugelRein .45s both;animation-delay:calc(1.4s + var(--i) * .22s)}
+.ritem.aufbau .spitze{animation:kugelRein .6s both;animation-delay:3.4s}
+@keyframes kugelRein{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+.teil.t-festlicht{border-radius:50%;width:calc(var(--u) * 1.1);min-width:5px;max-width:10px;background:radial-gradient(circle,#FFF6C8 0,rgba(255,214,90,.9) 38%,rgba(255,200,60,0) 72%);box-shadow:0 0 12px 3px rgba(255,200,70,.45);animation:leuchtDriften var(--dauer,8s) ease-in-out forwards;filter:none}
+.teil.t-festlicht:nth-child(3n){background:radial-gradient(circle,#FFE0E6 0,rgba(255,96,110,.9) 38%,rgba(255,80,90,0) 72%);box-shadow:0 0 12px 3px rgba(255,90,100,.45)}
+.teil.t-festlicht:nth-child(3n+1){background:radial-gradient(circle,#E2FFE8 0,rgba(90,220,140,.9) 38%,rgba(60,200,120,0) 72%);box-shadow:0 0 12px 3px rgba(80,210,130,.45)}
+.adventsgeschenk{position:absolute;z-index:9150;transform:translate(-50%,-100%);width:62px;height:62px;border:0;background:none;padding:0;cursor:pointer;animation:ereSchweben 2.4s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,214,70,.85))}
+.adventsgeschenk svg{width:100%;height:100%;display:block}
+.adventsgeschenk b{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);font:700 16px Fredoka,sans-serif;color:var(--navy);background:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;border:2px solid var(--navy)}
+.adventsgeschenk i{position:absolute;right:-4px;top:-2px;font:700 12px Fredoka,sans-serif;font-style:normal;color:#fff;background:var(--rot);border-radius:10px;padding:1px 7px}
+.riffbuehne.ruhe .adventsgeschenk{animation:none}
+.adventblatt{text-align:center}
+.adventblatt .tuernr{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#E5484D;color:#fff;font:700 30px Fredoka,sans-serif;border:4px solid #FFD866;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.adventblatt h2{margin:8px 0}
+.adventblatt .adventbild{width:150px;height:150px;margin:6px auto;display:grid;place-items:center}
+.adventblatt .adventbild svg{width:100%;height:100%}
+.adventblatt .adventgross{font-size:100px;line-height:1}
+.adventblatt p{font:600 18px Fredoka,sans-serif;color:var(--navy);margin:6px 0 12px}
+/* Freundschaften, Laden */
+.freundzeile .herzchen{color:#E5484D;font-size:16px}
+.ladenkachel.gesperrt{opacity:.85;border-style:dashed}
+.neuband.klein{font-size:12px;padding:1px 8px;margin:2px 0}
 </style>
 </head>
 <body>
@@ -778,7 +864,7 @@ body.riffvoll .riffbuehne{border-radius:0;border-width:0;box-shadow:none}
 <div id="app"></div>
 <div id="layer"></div>
 <div id="toasts" aria-live="polite"></div>
-<script>const APP_VERSION = 'V04', APP_BUILD = '2026-11-21 16:56', APP_ID = '37892c8';
+<script>const APP_VERSION = 'V04', APP_BUILD = '2026-11-25 22:57', APP_ID = '934a68a';
 /* ===== 00-util.js ===== */
 'use strict';
 // ---------- kleine Helfer ----------
@@ -1570,6 +1656,17 @@ const ART = (() => {
   const T = (d, w, fill) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 10}"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${w}"/>`;   // Röhre mit Kontur
   // Augen: offen (.auf) und als geschlossener Bogen (.zu, ohne CSS unsichtbar). Schläft ein Freund im Riff (.schlaf), zeigt das CSS nur den Bogen.
   const zuBogen = (x, y, r) => `<path class="zu" display="none" d="M${+(x - r * 0.85).toFixed(1)} ${y + 1} Q${x} ${+(y + 1 + r * 0.8).toFixed(1)} ${+(x + r * 0.85).toFixed(1)} ${y + 1}" fill="none" stroke-width="4.5"/>`;
+  const mundSvg = hd => {                                          // offener Mund (.mund, ohne CSS unsichtbar): erscheint beim Essen, Gähnen und Blubbern
+    if (!hd || hd.chin == null || hd.ey == null) return '';
+    const cy = hd.ey + (hd.chin - hd.ey) * 0.5, rx = Math.max(7, (hd.cw || 40) * 0.2), ry = rx * 0.8;
+    return `<g class="mund" display="none"><ellipse cx="${hd.x}" cy="${+cy.toFixed(1)}" rx="${+rx.toFixed(1)}" ry="${+ry.toFixed(1)}" fill="#7A2437" stroke-width="4"/><ellipse cx="${hd.x}" cy="${+(cy + ry * 0.45).toFixed(1)}" rx="${+(rx * 0.55).toFixed(1)}" ry="${+(ry * 0.38).toFixed(1)}" fill="#FF8FA8" stroke="none"/></g>`;
+  };
+  const KOPFZUB = ['krone', 'piraten', 'zylinder', 'maske', 'kopfhoerer'];          // Zubehör auf dem Kopf: dann keine Weihnachtsmütze
+  const muetzeSvg = (h, zub) => {                                   // Weihnachtsmütze (.muetze, ohne CSS unsichtbar): im Riff während der Adventszeit
+    if (!h || h.top == null || !h.r || (zub && KOPFZUB.indexOf(zub) >= 0)) return '';
+    const s = h.r / 56;
+    return `<g class="muetze" display="none" transform="translate(${h.x} ${+(h.top + 8 * s).toFixed(1)}) rotate(-12) scale(${s.toFixed(3)})"><path d="M-32 4C-28 -22 -4 -46 26 -40C16 -30 12 -14 30 4Z" fill="#E5484D"/><rect x="-36" y="-4" width="72" height="13" rx="6.5" fill="#fff"/><circle cx="28" cy="-41" r="8.5" fill="#F1E6F7"/><path d="M24 -44a4 4 0 0 1 4 -3" fill="none" stroke="#fff" stroke-width="2.5"/></g>`;
+  };
   const eye = (x, y, r = 9, dx = 1.5) => `<g class="aug"><g class="auf"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x + dx}" cy="${y + 1}" r="${r * 0.62}" fill="${INK}" stroke="none"/><circle cx="${x + dx + r * 0.22}" cy="${y - r * 0.2}" r="${r * 0.24}" fill="#fff" stroke="none"/></g>${zuBogen(x, y, r)}</g>`;
   const cheek = (x, y, rx = 9, ry = 6) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#FF8FA8" opacity=".62" stroke="none"/>`;
   const smile = (x, y, w = 9, d = 8) => `<path d="M${x - w} ${y} Q${x} ${y + d} ${x + w} ${y}" fill="none" stroke-width="4"/>`;
@@ -1810,12 +1907,12 @@ const ART = (() => {
     const neu = stufe > 1 && evoArten[art] && evoArten[art][stufe];
     if (neu) {                                                    // eigener Körper für diese Stufe
       const a = neu({ ...pal, id: fid }), au = evoAura(stufe, pal, fid), m = stufe === 3 ? 12 : 6;
-      const koerper = a.svg + (zub && acc[zub] ? acc[zub](a.hd) : '');
+      const koerper = a.svg + mundSvg(a.hd) + (zub && acc[zub] ? acc[zub](a.hd) : '') + muetzeSvg(a.hd, zub);
       return `<svg class="fig s${stufe}" viewBox="${-m} ${-m} ${200 + 2 * m} ${200 + 2 * m}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${au.defs}</defs>${au.aura}${wrap(a.rot ? `<g transform="${a.rot}">${koerper}</g>` : koerper)}${wrap(au.vorn)}</svg>`;
     }
     const a = arten[art]({ ...pal, id: fid });                    // Stufe 1
     const z = zub && acc[zub] ? acc[zub](a.hd) : '';
-    return `<svg class="fig" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${wrap(a.svg + z)}</svg>`;
+    return `<svg class="fig" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${wrap(a.svg + mundSvg(a.hd) + z + muetzeSvg(a.hd, zub))}</svg>`;
   }
   return { figur, arten: Object.keys(arten), zubehoer: ZUBEHOER, T, eye, star, wrap, evo: evoArten, kit: { T, eye, cheek, smile, shine, star, zahn, wrap, mix, funkel, sym, klinge, brauen, augeA, welle, stacheln } };
 })();
@@ -2515,13 +2612,13 @@ const DEKO = {};
   const W = b => `<svg class="dk" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">${b}</g></svg>`;
   const T = ART.T;
   const defs = [
-    ['seegras', 'Seegras', 25, W(`${T('M40 112 C30 84 50 66 38 38', 9, '#3FBF7F')}${T('M58 112 C58 80 70 62 62 22', 10, '#2FA66A')}${T('M78 112 C84 86 70 70 82 46', 9, '#5CD08F')}`)],
+    ['seegras', 'Seegras', 25, W(`<g class="halm h1">${T('M40 112 C30 84 50 66 38 38', 9, '#3FBF7F')}</g><g class="halm h2">${T('M58 112 C58 80 70 62 62 22', 10, '#2FA66A')}</g><g class="halm h3">${T('M78 112 C84 86 70 70 82 46', 9, '#5CD08F')}</g>`)],
     ['rotkoralle', 'Rote Koralle', 35, W(`${T('M60 112 V64 M60 84 L34 58 M60 70 L88 40 M88 40 L98 22 M34 58 L30 36 M60 64 L56 30', 12, '#FF6B5E')}<circle cx="30" cy="34" r="6" fill="#FF9A8F"/><circle cx="98" cy="20" r="6" fill="#FF9A8F"/><circle cx="56" cy="28" r="6" fill="#FF9A8F"/>`)],
     ['faecher', 'Fächerkoralle', 40, W(`<path d="M60 112 L60 92" stroke-width="9"/><path d="M60 94 C20 84 10 40 28 20 C44 30 52 24 60 14 C68 24 76 30 92 20 C110 40 100 84 60 94Z" fill="#FF8FC0"/><path d="M60 92 V28 M60 90 L36 40 M60 90 L84 40 M60 90 L24 62 M60 90 L96 62" fill="none" stroke="#E0679A" stroke-width="3"/>`)],
     ['hirn', 'Hirnkoralle', 40, W(`<path d="M18 112 C10 70 34 38 62 38 C90 38 112 70 102 112Z" fill="#FFD25A"/><path d="M34 100 C30 80 42 62 56 66 M54 104 C48 84 62 70 74 76 M76 104 C74 90 84 82 90 88" fill="none" stroke="#E0A100" stroke-width="4"/>`)],
-    ['anemone', 'Seeanemone', 50, W(`<path d="M32 112 C28 96 36 86 40 82 L80 82 C84 86 92 96 88 112Z" fill="#8E6BE0"/>${[28, 40, 52, 64, 76, 88].map((x, i) => T(`M${x + 2} 84 C${x - 8 + (i % 2) * 14} 62 ${x + 10 - (i % 2) * 14} 46 ${x + (i - 2.5) * 5} 28`, 6, '#C9A8FF')).join('')}${[28, 52, 76].map((x, i) => `<circle cx="${x + (i - 1) * 6 - 2}" cy="28" r="5" fill="#FF9DC2"/>`).join('')}`)],
-    ['muschel', 'Perlmuschel', 55, W(`<path d="M12 86 C10 44 36 22 60 22 C84 22 110 44 108 86 C96 100 24 100 12 86Z" fill="#FFB38A"/><path d="M60 24 V98 M38 30 L34 94 M82 30 L86 94 M22 48 L26 90 M98 48 L94 90" fill="none" stroke="#E0784A" stroke-width="3"/><circle cx="60" cy="86" r="14" fill="#FFF7EC"/><path d="M54 80 a8 8 0 0 1 8 -6" fill="none" stroke="#fff" stroke-width="3.5"/>`)],
-    ['truhe', 'Schatztruhe', 110, W(`<rect x="14" y="56" width="92" height="52" rx="8" fill="#B77A3C"/><path d="M14 70 C14 36 106 36 106 70Z" fill="#CF9150"/><rect x="14" y="66" width="92" height="9" fill="#FFC83D"/><rect x="50" y="62" width="20" height="26" rx="5" fill="#FFC83D"/><circle cx="60" cy="74" r="3.5" fill="${INK}" stroke="none"/><path d="M24 98 H96" stroke="#8E5A24" stroke-width="3" fill="none"/><circle cx="34" cy="44" r="5" fill="#FFE680" stroke-width="3"/><circle cx="52" cy="38" r="4" fill="#FFE680" stroke-width="3"/>`)],
+    ['anemone', 'Seeanemone', 50, W(`<path d="M32 112 C28 96 36 86 40 82 L80 82 C84 86 92 96 88 112Z" fill="#8E6BE0"/>${[28, 40, 52, 64, 76, 88].map((x, i) => `<g class="arm" style="animation-delay:-${(i * 0.37).toFixed(2)}s">${T(`M${x + 2} 84 C${x - 8 + (i % 2) * 14} 62 ${x + 10 - (i % 2) * 14} 46 ${x + (i - 2.5) * 5} 28`, 6, '#C9A8FF')}</g>`).join('')}${[28, 52, 76].map((x, i) => `<circle cx="${x + (i - 1) * 6 - 2}" cy="28" r="5" fill="#FF9DC2"/>`).join('')}`)],
+    ['muschel', 'Perlmuschel', 55, W(`<path d="M12 86 C10 44 36 22 60 22 C84 22 110 44 108 86 C96 100 24 100 12 86Z" fill="#FFB38A"/><path d="M60 24 V98 M38 30 L34 94 M82 30 L86 94 M22 48 L26 90 M98 48 L94 90" fill="none" stroke="#E0784A" stroke-width="3"/><circle cx="60" cy="86" r="14" fill="#FFF7EC"/><path d="M54 80 a8 8 0 0 1 8 -6" fill="none" stroke="#fff" stroke-width="3.5"/><path class="glint" d="M72 76l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" stroke="none"/>`)],
+    ['truhe', 'Schatztruhe', 110, W(`<rect x="14" y="56" width="92" height="52" rx="8" fill="#B77A3C"/><path d="M14 70 C14 36 106 36 106 70Z" fill="#CF9150"/><rect x="14" y="66" width="92" height="9" fill="#FFC83D"/><rect x="50" y="62" width="20" height="26" rx="5" fill="#FFC83D"/><circle cx="60" cy="74" r="3.5" fill="${INK}" stroke="none"/><path d="M24 98 H96" stroke="#8E5A24" stroke-width="3" fill="none"/><circle cx="34" cy="44" r="5" fill="#FFE680" stroke-width="3"/><circle cx="52" cy="38" r="4" fill="#FFE680" stroke-width="3"/><path class="glint" d="M84 46l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#fff" stroke="none"/>`)],
     ['anker', 'Alter Anker', 70, W(`${T('M60 28 V96', 9, '#7A8CA3')}${T('M34 52 H86', 9, '#7A8CA3')}${T('M22 78 C26 100 46 108 60 108 C74 108 94 100 98 78', 9, '#7A8CA3')}<circle cx="60" cy="22" r="10" fill="none" stroke-width="7"/>`)],
     ['amphore', 'Amphore', 65, W(`<path d="M44 14 H76 L72 30 C94 40 98 92 80 108 H40 C22 92 26 40 48 30Z" fill="#D9824B"/><path d="M30 60 H90 M32 78 H88" fill="none" stroke="#FFD9B0" stroke-width="5"/><path d="M44 18 C28 20 28 46 40 50 M76 18 C92 20 92 46 80 50" fill="none" stroke-width="5"/>`)],
     ['laterne', 'Tiefsee-Laterne', 90, W(`<rect x="40" y="38" width="40" height="52" rx="12" fill="#BDF0F7"/><path d="M47 48V78" stroke="#fff" stroke-opacity=".65" stroke-width="4" fill="none"/><circle cx="60" cy="64" r="11" fill="#FFE680"/><circle cx="60" cy="64" r="5" fill="#fff" stroke="none"/><rect x="36" y="30" width="48" height="12" rx="5" fill="#34497F"/><rect x="36" y="88" width="48" height="12" rx="5" fill="#34497F"/><path d="M50 30 C50 14 70 14 70 30" fill="none" stroke-width="5"/>`)],
@@ -2529,7 +2626,7 @@ const DEKO = {};
     ['blasen', 'Blasensäule', 60, W(`<circle class="b1" cx="60" cy="96" r="14" fill="#E3F7FF"/><circle class="b2" cx="46" cy="68" r="10" fill="#E3F7FF"/><circle class="b3" cx="70" cy="46" r="8" fill="#E3F7FF"/><circle class="b4" cx="52" cy="26" r="6" fill="#E3F7FF"/><circle class="b5" cx="76" cy="14" r="4" fill="#E3F7FF"/><path d="M52 92 a8 8 0 0 1 4 -8 M42 64 a5 5 0 0 1 3 -4" fill="none" stroke="#fff" stroke-width="3"/>`)],
     ['helm', 'Taucherhelm', 150, W(`<path d="M20 112 C20 94 30 84 60 84 C90 84 100 94 100 112Z" fill="#C98A3A"/><circle cx="60" cy="52" r="40" fill="#E0A04A"/><circle cx="60" cy="52" r="22" fill="#BDF0F7"/><path d="M48 46 C52 40 58 38 64 40" fill="none" stroke="#fff" stroke-width="4"/><circle cx="26" cy="52" r="6" fill="#F3C47A" stroke-width="3"/><circle cx="94" cy="52" r="6" fill="#F3C47A" stroke-width="3"/><circle cx="60" cy="14" r="5" fill="#F3C47A" stroke-width="3"/>`)],
     ['leuchtturm', 'Mini-Leuchtturm', 220, W(`<path d="M42 110 L48 40 H72 L78 110Z" fill="#fff"/><path d="M45 86 H75 L77 104 H43Z M48 52 H72 L74 70 H46Z" fill="#E5484D"/><rect x="44" y="24" width="32" height="16" rx="4" fill="#FFE680"/><rect x="50" y="29" width="20" height="6" rx="3" fill="#fff" stroke="none"/><rect x="39" y="38" width="42" height="5" rx="2" fill="#34497F"/><path d="M42 24 H78 L60 8Z" fill="#E5484D"/>`)],
-    ['kelp', 'Kelpwald', 55, W(`${T('M28 114 C14 94 42 78 26 54 C16 38 34 24 28 8', 9, '#3FBF7F')}${T('M60 114 C46 92 76 72 58 48 C48 32 68 18 60 4', 10, '#2FA66A')}${T('M92 114 C106 96 78 80 96 58 C106 42 88 28 94 10', 9, '#5CD08F')}<ellipse cx="22" cy="86" rx="9" ry="4.5" transform="rotate(-28 22 86)" fill="#5CD08F"/><ellipse cx="40" cy="70" rx="9" ry="4.5" transform="rotate(24 40 70)" fill="#3FBF7F"/><ellipse cx="72" cy="86" rx="9" ry="4.5" transform="rotate(-24 72 86)" fill="#5CD08F"/><ellipse cx="50" cy="40" rx="8" ry="4" transform="rotate(26 50 40)" fill="#2FA66A"/><circle cx="36" cy="46" r="4.5" fill="#BFF0A0" stroke-width="3"/><circle cx="84" cy="70" r="4.5" fill="#BFF0A0" stroke-width="3"/>`)],
+    ['kelp', 'Kelpwald', 55, W(`<g class="halm h1">${T('M28 114 C14 94 42 78 26 54 C16 38 34 24 28 8', 9, '#3FBF7F')}<ellipse cx="22" cy="86" rx="9" ry="4.5" transform="rotate(-28 22 86)" fill="#5CD08F"/><ellipse cx="40" cy="70" rx="9" ry="4.5" transform="rotate(24 40 70)" fill="#3FBF7F"/><circle cx="36" cy="46" r="4.5" fill="#BFF0A0" stroke-width="3"/></g><g class="halm h2">${T('M60 114 C46 92 76 72 58 48 C48 32 68 18 60 4', 10, '#2FA66A')}<ellipse cx="72" cy="86" rx="9" ry="4.5" transform="rotate(-24 72 86)" fill="#5CD08F"/><ellipse cx="50" cy="40" rx="8" ry="4" transform="rotate(26 50 40)" fill="#2FA66A"/></g><g class="halm h3">${T('M92 114 C106 96 78 80 96 58 C106 42 88 28 94 10', 9, '#5CD08F')}<circle cx="84" cy="70" r="4.5" fill="#BFF0A0" stroke-width="3"/></g>`)],
     ['ball', 'Wasserball', 45, W(`<ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".14" stroke="none"/><circle cx="60" cy="64" r="40" fill="#fff"/><path d="M60 64 L60 24 A40 40 0 0 1 94.6 44Z" fill="#E5484D" stroke="none"/><path d="M60 64 L94.6 84 A40 40 0 0 1 60 104Z" fill="#4FA3D8" stroke="none"/><path d="M60 64 L25.4 84 A40 40 0 0 1 25.4 44Z" fill="#FFC83D" stroke="none"/><circle cx="60" cy="64" r="40" fill="none"/><circle cx="60" cy="64" r="6" fill="#fff" stroke-width="3.5"/><path d="M38 48 a26 26 0 0 1 16 -14" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>`)],
     ['reifen', 'Sprungreifen', 95, W(`<ellipse cx="60" cy="112" rx="40" ry="6" fill="#9FB3C8"/>${T('M38 112 L54 78', 8, '#8E5A24')}${T('M82 112 L66 78', 8, '#8E5A24')}<circle cx="60" cy="50" r="34" fill="none" stroke-width="18"/><circle cx="60" cy="50" r="34" fill="none" stroke="#FF6B5E" stroke-width="9"/><circle cx="60" cy="50" r="34" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="13 13"/><path d="M36 32 a30 30 0 0 1 14 -10" fill="none" stroke="#fff" stroke-width="3.5" opacity=".7"/>`)],
     ['hoehle', 'Felshöhle', 140, W(`<path d="M4 112 C4 58 30 26 62 26 C94 26 116 58 116 112Z" fill="#8FA2B8"/><path d="M20 60 C30 50 38 50 46 56 M78 44 C90 46 98 54 100 64 M24 92 H34 M90 86 H102" fill="none" stroke="#6F849C" stroke-width="3.5"/><path d="M34 112 C34 78 52 66 62 66 C72 66 90 78 90 112Z" fill="#0F1830"/><g class="augen" stroke="none"><ellipse cx="53" cy="94" rx="5.5" ry="7" fill="#FFE680"/><ellipse cx="72" cy="94" rx="5.5" ry="7" fill="#FFE680"/><circle cx="54" cy="95" r="2.6" fill="#0F1830"/><circle cx="73" cy="95" r="2.6" fill="#0F1830"/></g><path d="M10 82 C14 70 28 70 32 80 C24 78 18 80 10 82Z" fill="#5CC98A"/><path d="M88 48 C94 40 106 44 106 54 C100 50 94 50 88 48Z" fill="#5CC98A"/>`)],
@@ -2603,6 +2700,9 @@ const BADGES = {};
   ['fragen250', 'Vokabel-Flüsterer', '250 Vokabelfragen der Freunde richtig beantwortet.', 2, 'buch'],
   ['ereignis1', 'Glückspilz', 'Ein Überraschungsspiel im Riff gespielt.', 0, 'stern'],
   ['ereignis3', 'Riff-Akrobat', 'Ein Überraschungsspiel im Riff mit drei Sternen geschafft.', 2, 'pokal'],
+  ['advent1', 'Weihnachtszauber', 'Ein Türchen im Adventskalender des Riffs geöffnet.', 0, 'stern'],
+  ['freunde1', 'Erste Freundschaft', 'Zwei Tiere im Riff sind Freunde geworden.', 0, 'muschel'],
+  ['beste1', 'Beste Freunde', 'Zwei Tiere im Riff sind beste Freunde geworden.', 1, 'krone'],
   ['riff10', 'Riff-Baumeister', '10 Stücke im Riff.', 1, 'koralle']
 ].forEach(([id, name, text, tier, glyph]) => { BADGES[id] = { id, name, text, tier, glyph }; });
 
@@ -2818,6 +2918,147 @@ const MYTH_CHANCE = { perl: 0.8, schatz: 2.5, ab: 10 };               // ab = Ta
 const mythBesitz = u => (u.myth = u.myth || {});
 const mythZahl = u => Object.keys(mythBesitz(u)).length;
 const mythPlatziert = (u, id) => u.riff.items.some(i => i.kind === 'myth' && i.ref === id);
+
+/* ===== 06n-kulisse.js ===== */
+'use strict';
+// ---------- Weitere Riff-Gegenstände (V04): fünf große Kulissenstücke und fünf kleine Stücke ----------
+// Kulissenstücke (kulisse: true) sind groß (breit = Grundbreite in Einheiten), lassen sich bis max-fach vergrößern (start = Anfangsgröße)
+// und liegen im Riff immer hinter den Tieren und kleinen Stücken. Alles bewegt sich: Halme (.halm), Lava, Runen, Flagge, …
+// Neues Stück: Eintrag in `neu` (Id, Name, Preis, Zeichnung, Optionen) und mindestens eine Figur in LIEBLING (unten), die es mag.
+(() => {
+  const T = ART.T;
+  const W = b => `<svg class="dk" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">${b}</g></svg>`;
+  const halme = [[10, 70, '#3FBF7F', 1], [22, 48, '#2FA66A', 2], [34, 64, '#5CD08F', 3], [46, 34, '#3FBF7F', 4], [58, 58, '#2FA66A', 5], [70, 40, '#5CD08F', 1], [82, 66, '#3FBF7F', 2], [94, 50, '#2FA66A', 3], [106, 72, '#5CD08F', 4]];
+  const schale = (cx, cy, s, fill) => `<path d="M${cx - 14 * s} ${cy}C${cx - 14 * s} ${cy - 20 * s} ${cx + 14 * s} ${cy - 20 * s} ${cx + 14 * s} ${cy}Z" fill="${fill}"/><path d="M${cx} ${cy}V${cy - 15 * s}M${cx - 7 * s} ${cy}L${cx - 9 * s} ${cy - 12 * s}M${cx + 7 * s} ${cy}L${cx + 9 * s} ${cy - 12 * s}" fill="none" stroke-width="2.5" stroke-opacity=".5"/>`;
+  const neu = [
+    ['riffwand', 'Riffwand', 260, { kulisse: true, breit: 34, max: 4, start: 1.2 }, W(`
+      <path d="M0 114C2 78 12 48 28 36C38 22 56 14 70 22C84 16 100 30 108 54C116 72 118 96 120 114Z" fill="#8FA2B8"/>
+      <path d="M18 74C26 66 34 66 40 72M70 40C80 38 88 44 90 52M88 92H100M24 100H34M52 52H62" fill="none" stroke="#6F849C" stroke-width="3.5"/>
+      <path d="M44 114C44 90 52 78 62 78C72 78 80 90 80 114Z" fill="#0F1830"/>
+      <path d="M10 92C16 86 24 88 26 96C20 94 14 96 10 92Z" fill="#5CC98A"/><path d="M92 72C98 66 106 70 106 78C100 74 96 76 92 72Z" fill="#5CC98A"/>
+      <g class="halm h1">${T('M30 40C28 30 32 24 30 16', 6, '#FF6B5E')}<circle cx="30" cy="14" r="4.500" fill="#FF9A8F"/></g>
+      <g class="halm h2">${T('M84 26C86 18 82 12 86 6', 6, '#3FBF7F')}</g>
+      <g class="halm h3">${T('M104 58C108 50 104 44 108 38', 5, '#FF8FC0')}</g>`)],
+    ['korallengarten', 'Korallengarten', 320, { kulisse: true, breit: 32, max: 4, start: 1.2 }, W(`
+      <path d="M0 114C8 100 112 100 120 114Z" fill="#F0D79C"/>
+      <g class="halm h1">${T('M30 106V70M30 88L16 70M30 80L44 62', 9, '#FF8A5B')}</g>
+      <g class="halm h2">${T('M62 106V44M62 80L40 52M62 66L84 40M84 40L90 24M40 52L36 34', 9, '#FF6B9A')}<circle cx="36" cy="30" r="5" fill="#FFC0D8"/><circle cx="90" cy="20" r="5" fill="#FFC0D8"/></g>
+      <g class="halm h3">${T('M96 106V76M96 90L108 72', 8, '#B58CFF')}</g>
+      <g class="halm h4">${T('M12 108V88M20 108V94', 7, '#4FB5DD')}</g>
+      <path d="M44 108C44 88 56 80 66 82C74 84 80 96 78 108Z" fill="#FFD25A"/><path d="M50 100C50 92 58 88 64 92M60 106C58 98 66 94 72 100" fill="none" stroke="#E0A100" stroke-width="3"/>`)],
+    ['seegraswiese', 'Seegraswiese', 180, { kulisse: true, breit: 34, max: 4, start: 1.2 }, W(halme.map(([x, h, c, n]) => `<g class="halm h${n}">${T(`M${x} 114C${x - 8} ${114 - h * 0.4} ${x + 8} ${114 - h * 0.7} ${x + 2} ${114 - h}`, 8, c)}</g>`).join(''))],
+    ['vulkan', 'Unterwasser-Vulkan', 420, { kulisse: true, breit: 28, max: 4, start: 1.2 }, W(`
+      <path d="M2 114C14 96 28 62 42 34H78C92 62 106 96 118 114Z" fill="#6B5B73"/>
+      <path d="M30 80C36 70 42 66 48 64M86 86C80 76 74 72 70 70M20 104H34M88 104H102" fill="none" stroke="#4D3F57" stroke-width="3.5"/>
+      <ellipse class="lava" cx="60" cy="34" rx="20" ry="6" fill="#FF7A3D"/>
+      <path class="lava s" d="M54 38C52 54 60 66 56 84" fill="none" stroke="#FF9A2B" stroke-width="5"/><path class="lava s" d="M68 38C72 50 66 60 70 72" fill="none" stroke="#FF7A3D" stroke-width="4"/>
+      <circle class="lava" cx="56" cy="30" r="4" fill="#FFD866" stroke="none"/>`)],
+    ['saeulenruine', 'Säulenruine', 360, { kulisse: true, breit: 32, max: 4, start: 1.2 }, W(`
+      <path d="M2 114H118V104H2Z" fill="#B5C0CC"/>
+      <rect x="12" y="38" width="24" height="66" fill="#C9D3DD"/><path d="M8 38H40V30H8Z" fill="#AEBBC8"/>
+      <path d="M48 104V60L56 52L62 62L72 56V104Z" fill="#C9D3DD"/>
+      <rect x="82" y="32" width="24" height="72" fill="#C9D3DD"/><path d="M78 32H110V24H78Z" fill="#AEBBC8"/>
+      <path d="M20 54V90M28 62V84M90 48V96M98 56V80M54 70V96" fill="none" stroke="#9FB0C0" stroke-width="3"/>
+      <path d="M12 84C18 78 26 80 28 88C22 86 16 88 12 84Z" fill="#5CC98A"/><path d="M84 40C90 36 98 38 100 46C94 44 88 46 84 40Z" fill="#5CC98A"/>
+      <circle class="rune" cx="24" cy="64" r="5" fill="none" stroke="#7DF9FF" stroke-width="3"/><path class="rune" d="M95 64l6 6m0 -6l-6 6" fill="none" stroke="#7DF9FF" stroke-width="3"/>`)],
+    ['steinturm', 'Steinmännchen', 45, {}, W(`
+      <ellipse cx="60" cy="102" rx="34" ry="12" fill="#8E8A86"/><ellipse cx="60" cy="82" rx="26" ry="10" fill="#A8A29C"/><ellipse cx="60" cy="64" rx="19" ry="8" fill="#BDB7B0"/>
+      <ellipse cx="60" cy="49" rx="13" ry="6.500" fill="#8E8A86"/><ellipse cx="60" cy="38" rx="8" ry="5" fill="#A8A29C"/>
+      <path d="M44 98q6 -3 12 0M52 80q5 -3 10 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>`)],
+    ['seeigel', 'Seeigel-Gruppe', 60, {}, W(`
+      <path d="${ART.star(40, 84, 28, 14, 12)}" fill="#7A4FB5"/><circle cx="40" cy="84" r="12" fill="#9A6FD5"/>
+      <path d="${ART.star(86, 92, 22, 11, 11)}" fill="#C0509A"/><circle cx="86" cy="92" r="9" fill="#E070BA"/>
+      <path d="${ART.star(66, 54, 18, 9, 10)}" fill="#4F8FD0"/><circle cx="66" cy="54" r="7.500" fill="#7FB5EA"/>`)],
+    ['treibholz', 'Treibholz', 70, {}, W(`
+      <g transform="rotate(-10 60 80)"><rect x="8" y="66" width="104" height="26" rx="13" fill="#A06A3C"/><ellipse cx="108" cy="79" rx="5" ry="11" fill="#C98F5A"/>
+      <circle cx="40" cy="78" r="5" fill="#8A5A30"/><circle cx="70" cy="84" r="3.500" fill="#8A5A30"/><circle cx="22" cy="74" r="3" fill="#E8DCC8"/><circle cx="90" cy="72" r="3" fill="#E8DCC8"/></g>
+      <g class="halm h2">${T('M30 90C26 100 34 106 30 114', 5, '#3FBF7F')}</g><g class="halm h3">${T('M82 84C86 96 78 104 84 114', 5, '#5CD08F')}</g>`)],
+    ['muschelbank', 'Muschelbank', 85, {}, W(`
+      <path d="M4 114C12 102 108 102 116 114Z" fill="#F0D79C"/>
+      ${schale(26, 104, 1, '#FFB38A')}${schale(94, 104, 1, '#FFD866')}${schale(60, 98, 1.4, '#FF9DC2')}${schale(42, 112, 0.8, '#B58CFF')}${schale(80, 112, 0.8, '#7FD9EA')}
+      <circle cx="60" cy="96" r="5" fill="#FFF7EC" stroke-width="3"/>`)],
+    ['briefkasten', 'Unterwasser-Briefkasten', 100, {}, W(`
+      <rect x="54" y="52" width="12" height="62" fill="#A06A3C"/>
+      <path d="M26 54V34C26 22 94 22 94 34V54Z" fill="#4FA3D8"/><rect x="34" y="40" width="40" height="6" rx="3" fill="#2D78B0"/><rect x="42" y="42" width="24" height="9" fill="#fff" stroke-width="3"/>
+      <g class="fahne"><rect x="92" y="28" width="4" height="28" fill="#E5484D"/><path d="M96 28H110V38H96Z" fill="#E5484D"/></g>
+      <circle cx="44" cy="14" r="4" fill="#E3F7FF" stroke-width="3"/><circle cx="52" cy="6" r="3" fill="#E3F7FF" stroke-width="2.500"/>`)]
+  ];
+  neu.forEach(([id, name, preis, opt, svg]) => { DEKO[id] = Object.assign({ id, name, preis, svg }, opt); });
+  // Wer mag was? (jede Figur mag mindestens ein Stück; neue Stücke bekommen Liebhaber)
+  const mag = { riffwand: ['okko', 'basalt', 'abyss'], korallengarten: ['kora', 'stella', 'tilda'], seegraswiese: ['pip', 'tuck', 'corvin'], vulkan: ['zacko', 'kai'], saeulenruine: ['thalor', 'tidalia', 'nero'],
+    steinturm: ['mokka', 'rocco'], seeigel: ['knips', 'bubbo'], treibholz: ['perla', 'finn'], muschelbank: ['tilda', 'perla'], briefkasten: ['blubb', 'lenni', 'wella'] };
+  Object.keys(mag).forEach(d => mag[d].forEach(f => { if (LIEBLING[f] && LIEBLING[f].indexOf(d) < 0) LIEBLING[f].push(d); }));
+})();
+
+// ---------- Nach und nach freischalten: die neuen Stücke kommen mit der Zeit in den Riff-Laden ----------
+// Reihenfolge FREISCHALT; Stück Nr. k (ab 1) erscheint nach k × FREISCHALT_TAGE Lerntagen (Tage mit mindestens 5 Antworten).
+// Der Laden zeigt das nächste gesperrte Stück als Schatten mit „Kommt nach … Lerntagen“; Neues ist dort mit NEU markiert, bis man es kauft.
+const FREISCHALT = ['steinturm', 'seeigel', 'treibholz', 'muschelbank', 'briefkasten', 'seegraswiese', 'riffwand', 'korallengarten', 'saeulenruine', 'vulkan'];
+const FREISCHALT_TAGE = 3;
+const lerntageZahl = u => Object.values(u.tage || {}).filter(t => (t.n || 0) >= 5).length;
+const freischaltTage = id => (FREISCHALT.indexOf(id) + 1) * FREISCHALT_TAGE;
+const dekoOffen = (u, id) => FREISCHALT.indexOf(id) < 0 || lerntageZahl(u) >= freischaltTage(id);
+function freischaltPruefen(u) {                                     // → neu freigeschaltete Stücke (je Stück nur einmal gemeldet)
+  const g = (u.freiGemeldet = u.freiGemeldet || []), neu = FREISCHALT.filter(id => dekoOffen(u, id) && g.indexOf(id) < 0);
+  neu.forEach(id => { g.push(id); (u.ladenNeu = u.ladenNeu || {})[id] = true; });
+  return neu;
+}
+function ladenVorschau(u) {                                         // das nächste gesperrte Stück als Schatten im Laden
+  const id = FREISCHALT.find(i => !dekoOffen(u, i)); if (!id) return '';
+  const noch = freischaltTage(id) - lerntageZahl(u);
+  return `<div class="ladenkachel gesperrt"><div class="b" style="filter:brightness(0) opacity(.22)">${dekoSvg(id)}</div>???<div class="mut" style="font:500 13px Inter">Kommt nach ${noch} ${noch === 1 ? 'weiteren Lerntag' : 'weiteren Lerntagen'}</div><span class="chip klein">${ico('schloss')} bald</span></div>`;
+}
+
+/* ===== 06o-advent.js ===== */
+'use strict';
+// ---------- Advent und Weihnachten: Gegenstände der Saison (nicht im Riff-Laden) ----------
+// Weihnachtsbaum und Adventskranz stellen die Freunde zu Beginn der Adventszeit selbst auf, Geschenke, Zuckerstangen-Koralle und Glitzerkugel
+// stecken im Adventskalender (14zy-advent). Sie gehören danach dauerhaft zum Riff. saison: 'advent' blendet sie im Laden aus.
+(() => {
+  const T = ART.T;
+  const W = b => `<svg class="dk" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">${b}</g></svg>`;
+  const kugeln = [[40, 92, '#E5484D'], [78, 90, '#4FB5DD'], [50, 72, '#FFD25A'], [70, 70, '#B58CFF'], [58, 52, '#E5484D'], [66, 34, '#4FB5DD'], [30, 98, '#FFD25A'], [88, 98, '#B58CFF']];
+  const lichter = [[34, 90], [46, 86], [60, 84], [74, 86], [86, 90], [42, 66], [54, 62], [66, 62], [78, 66], [50, 44], [62, 42], [70, 46]];
+  // statt Kerzen (Flammen gibt es unter Wasser nicht): vier Muscheln mit Perlen, die zu jedem Adventssonntag zu leuchten beginnen
+  const kerze = (x, y, n) => `<path d="M${x - 11} ${y + 22}C${x - 12} ${y + 6} ${x + 12} ${y + 6} ${x + 11} ${y + 22}Z" fill="#FFB38A"/><path d="M${x} ${y + 22}V${y + 10}M${x - 6} ${y + 22}L${x - 7} ${y + 13}M${x + 6} ${y + 22}L${x + 7} ${y + 13}" fill="none" stroke="#E0784A" stroke-width="2"/>
+    <circle cx="${x}" cy="${y + 4}" r="7" fill="#E9E4F2" stroke-width="2.500"/>
+    <g class="leuchte f${n}" display="none"><circle cx="${x}" cy="${y + 4}" r="15" fill="#FFE27A" fill-opacity=".4" stroke="none"/><circle cx="${x}" cy="${y + 4}" r="7" fill="#FFF3B0" stroke-width="2.500"/><circle cx="${x - 2.500}" cy="${y + 1.500}" r="2.200" fill="#fff" stroke="none"/></g>`;
+  const neu = [
+    ['weihnachtsbaum', 'Unterwasser-Weihnachtsbaum', 300, { saison: 'advent', breit: 22, max: 3, start: 1.3 }, W(`
+      <path d="M50 112V98H70V112Z" fill="#A06A3C"/><path d="M38 114C42 106 78 106 82 114Z" fill="#9FB3C8"/>
+      <path d="M16 102C30 94 40 92 46 86L60 54L74 86C80 92 90 94 104 102Z" fill="#2FA66A"/>
+      <path d="M24 80C34 74 42 72 48 66L60 38L72 66C78 72 86 74 96 80Z" fill="#3FBF7F"/>
+      <path d="M34 58C42 54 48 50 52 46L60 22L68 46C72 50 78 54 86 58Z" fill="#5CD08F"/>
+      <path d="M26 96Q60 84 94 96M32 74Q60 64 88 74M42 54Q60 46 78 54" fill="none" stroke="#FFD866" stroke-width="2.500"/>
+      ${lichter.map(([x, y], i) => `<circle class="licht" cx="${x}" cy="${y}" r="2.600" fill="${['#FFF3A8', '#FFB3D0', '#B8F0FF'][i % 3]}" stroke="none" style="animation-delay:-${(i * 0.37).toFixed(2)}s"/>`).join('')}
+      ${kugeln.map(([x, y, c], i) => `<circle class="kugel" cx="${x}" cy="${y}" r="5" fill="${c}" stroke-width="2.500" style="--i:${i}"/>`).join('')}
+      <path class="spitze" d="${ART.star(60, 16, 11, 4.500, 5)}" fill="#FFD23D" stroke-width="3"/>`)],
+    ['adventskranz', 'Adventskranz', 200, { saison: 'advent' }, W(`
+      <ellipse cx="60" cy="98" rx="50" ry="15" fill="#2FA66A"/><ellipse cx="60" cy="96" rx="30" ry="7" fill="#1E8764"/><path d="M14 98C24 90 30 104 40 96C50 88 56 104 66 96C76 88 84 104 94 96C100 92 104 96 106 98" fill="none" stroke="#5CD08F" stroke-width="3"/>
+      <path d="M16 96l6 -4M28 104l4 -6M44 108l2 -6M76 108l-2 -6M92 104l-4 -6M104 96l-6 -4M24 90l6 2M96 90l-6 2" fill="none" stroke="#5CD08F" stroke-width="3"/>
+      <circle cx="22" cy="100" r="3.500" fill="#E5484D" stroke-width="2"/><circle cx="98" cy="100" r="3.500" fill="#E5484D" stroke-width="2"/><circle cx="60" cy="111" r="3.500" fill="#E5484D" stroke-width="2"/>
+      ${kerze(26, 70, 1)}${kerze(48, 62, 2)}${kerze(72, 62, 3)}${kerze(94, 70, 4)}`)],
+    ['geschenke', 'Geschenkestapel', 120, { saison: 'advent' }, W(`
+      <rect x="20" y="70" width="52" height="42" rx="5" fill="#E5484D"/><rect x="41" y="70" width="10" height="42" fill="#FFD866"/>
+      <rect x="66" y="82" width="40" height="30" rx="5" fill="#4FB5DD"/><rect x="82" y="82" width="8" height="30" fill="#fff"/>
+      <rect x="34" y="48" width="30" height="22" rx="4" fill="#3FBF7F"/><rect x="46" y="48" width="7" height="22" fill="#E5484D"/>
+      <path d="M49 48C40 36 30 42 38 48ZM49 48C58 36 68 42 60 48Z" fill="#E5484D"/><path d="M86 82C78 72 70 78 78 82ZM86 82C94 72 102 78 94 82Z" fill="#fff"/>`)],
+    ['zuckerstange', 'Zuckerstangen-Koralle', 90, { saison: 'advent' }, W(`
+      ${T('M66 112V44C66 22 38 22 38 40', 14, '#FFFFFF')}<path d="M66 112V44C66 22 38 22 38 40" fill="none" stroke="#E5484D" stroke-width="14" stroke-dasharray="7 9"/>
+      ${T('M86 112V78C86 66 74 66 74 76', 9, '#FFFFFF')}<path d="M86 112V78C86 66 74 66 74 76" fill="none" stroke="#3FBF7F" stroke-width="9" stroke-dasharray="5 6"/>
+      <circle cx="26" cy="96" r="5" fill="#E3F7FF" stroke-width="3"/><circle cx="32" cy="82" r="3.500" fill="#E3F7FF" stroke-width="2.500"/>`)],
+    ['glitzerkugel', 'Glitzerkugel', 160, { saison: 'advent' }, W(`
+      <path d="M30 94H90L84 112H36Z" fill="#C98F5A"/><rect x="32" y="90" width="56" height="8" rx="3" fill="#FFD866"/>
+      <circle cx="60" cy="56" r="36" fill="#CFF3FF" fill-opacity=".75"/>
+      ${T('M50 86V70M50 78L42 70', 5, '#FF6B5E')}<path d="M64 86C62 76 70 70 76 74C80 78 78 86 76 86Z" fill="#FFD25A"/><path d="M56 60C60 54 70 54 74 60C70 66 60 66 56 60ZM74 60L80 55V65Z" fill="#FF9A2B" stroke-width="2.500"/>
+      ${[[44, 34], [62, 28], [76, 42], [40, 54], [82, 60], [52, 46]].map(([x, y], i) => `<circle class="glitzer-k" cx="${x}" cy="${y}" r="2.200" fill="#FFE27A" stroke="none" style="animation-delay:-${(i * 0.6).toFixed(1)}s"/>`).join('')}
+      <path d="M38 40A26 26 0 0 1 56 24" fill="none" stroke="#fff" stroke-width="4"/>
+      <circle cx="60" cy="56" r="36" fill="none"/>`)]
+  ];
+  neu.forEach(([id, name, preis, opt, svg]) => { DEKO[id] = Object.assign({ id, name, preis, svg }, opt); });
+  const mag = { weihnachtsbaum: ['finn', 'lumi', 'wobbel'], adventskranz: ['tilda', 'perla', 'glimmer'], geschenke: ['mimo', 'nixi'], zuckerstange: ['pip', 'brisa'], glitzerkugel: ['glimmer', 'aurelia'] };
+  Object.keys(mag).forEach(d => mag[d].forEach(f => { if (LIEBLING[f] && LIEBLING[f].indexOf(d) < 0) LIEBLING[f].push(d); }));
+})();
 
 /* ===== 07-belohnung.js ===== */
 'use strict';
@@ -3071,6 +3312,7 @@ function pruefeAbzeichen(u) {
     selten: figIds().some(i => FIG[i].rar === 1 && u.owned[i]), legende: figIds().some(i => FIG[i].rar === 3 && u.owned[i]),
     evo1: Object.values(u.owned).some(o => o.stern >= 3), evo3: Object.values(u.owned).some(o => o.stern >= 5),
     zuhause1: riffWohl(u).length >= 1, zuhause5: riffWohl(u).length >= 5, futter1: (u.stats.futter || 0) >= 1,
+    advent1: (st.advent || 0) >= 1, freunde1: Object.values(u.freundschaft || {}).some(p => p >= FREUNDSCHAFT.freunde), beste1: Object.values(u.freundschaft || {}).some(p => p >= FREUNDSCHAFT.beste),
     ereignis1: (st.ereignisse || 0) >= 1, ereignis3: (st.ereignis3 || 0) >= 1,
     fragen1: (st.riffFragen || 0) >= 1, fragen50: (st.riffFragen || 0) >= 50, fragen250: (st.riffFragen || 0) >= 250,
     probe1: (st.proben || 0) >= 1, probe5: (st.proben || 0) >= 5, paket1: (st.pakete || 0) >= 1,
@@ -3137,6 +3379,7 @@ function rundeEnde(u, P, sess) {
   sum_.xp += extra.xp; sum_.perlen += extra.perlen;
   const rg = gib(u, { xp: sum_.xp - sess.xp, perlen: sum_.perlen - sess.perlen, perl: sum_.perl, schatz: sum_.schatz });
   sum_.rang = sess.rang || rg;
+  sum_.neuImLaden = freischaltPruefen(u);
   sum_.abzeichen = pruefeAbzeichen(u);
   sichere();
   return sum_;
@@ -3162,7 +3405,7 @@ function projekteAbschliessen(u) {
 function dekoKaufen(u, id) {
   const d = DEKO[id];
   if (!d || u.perlen < d.preis) return false;
-  u.perlen -= d.preis; u.deko[id] = (u.deko[id] || 0) + 1; (u.dekoNeu = u.dekoNeu || {})[id] = true; sichere();
+  u.perlen -= d.preis; u.deko[id] = (u.deko[id] || 0) + 1; if (u.ladenNeu) delete u.ladenNeu[id]; (u.dekoNeu = u.dekoNeu || {})[id] = true; sichere();
   return true;
 }
 // ---------- Riff-Erweiterungen ----------
@@ -4131,6 +4374,7 @@ function rundeFertig(abbruch) {
   TON.spiel(erg.perfekt ? 'ziel' : 'fertig');
   if (!abbruch) FX.konfetti(erg.perfekt ? 110 : 60);
   gehe('ergebnis');
+  (erg.neuImLaden || []).forEach((id, i) => setTimeout(() => toast(`Neu im Riff-Laden: ${DEKO[id].name}!`, 'riff', 3800), 1800 + i * 1200));
   if (erg.rang) setTimeout(() => TON.spiel('rang'), 900);
   setTimeout(() => erg.abzeichen.length && TON.spiel('selten'), 1300);
 }
@@ -4532,7 +4776,7 @@ AKT.figDetail = el => {
   const staerken = b.stern >= 5 ? '<p class="mut" style="font-size:14px;margin-top:10px">Volle Freundschaft! Mehr geht nicht.</p>'
     : `<div class="zeile w" style="margin-top:12px"><button class="btn gold klein" data-a="sternKaufen" data-v="${id}" ${funk >= kost ? '' : 'disabled'}>${FUNKE} ${kost} · Stern stärken</button><span class="mut" style="font-size:14px">${[3, 5].includes(b.stern + 1) ? '<b>Mit dem nächsten Stern entwickelt er sich weiter!</b> ' : ''}Du hast ${nf(funk)} Korallenfunken.</span></div>`;
   zeigeBlatt(`<div class="detail" style="${st}"><div class="gross">${figSvg(id)}</div><div style="flex:1;min-width:250px"><span class="chip" style="background:${RC(f.rar)};color:#fff">${RAR[f.rar].name}</span> <span class="chip klein">${f.serie}</span>
-    <h2 style="margin:8px 0 4px">${esc(figName(id, stufe))}</h2><p class="mut" style="margin-bottom:10px">${esc(f.text)}</p>${lieblingHtml(id)}
+    <h2 style="margin:8px 0 4px">${esc(figName(id, stufe))}</h2><p class="mut" style="margin-bottom:10px">${esc(f.text)}</p>${lieblingHtml(id)}${freundschaftHtml(id)}
     <p style="font:600 24px Fredoka;letter-spacing:2px">${sterneHtml(b.stern)}</p><p class="mut" style="font-size:14px">${b.n}× gefunden${naechster ? ` · auch der ${naechster}. Fund bringt einen Stern` : ''}</p>
     ${staerken}
     <div class="evoreihe">${reihe}</div>
@@ -4633,20 +4877,26 @@ function riffSetze(kind, ref) {
     x = W.minX + ((wr.left + wr.width / 2) - (br.left + 6)) / RIFF.u + (rand() - 0.5) * 40;
     y = (Math.min(wr.bottom, br.bottom - 6) - (br.top + 6)) / RIFF.v - 6 - rand() * 36;
   }
-  const it = { id: uid(), kind, ref, x: clamp(x, W.minX + 8, W.minX + W.w - 8), y: clamp(y, 30, W.h - 2), s: 1, flip: rand() < 0.5 };
+  const it = { id: uid(), kind, ref, x: clamp(x, W.minX + 8, W.minX + W.w - 8), y: clamp(y, 30, W.h - 2), s: (kind === 'deko' && DEKO[ref] && DEKO[ref].start) || 1, flip: rand() < 0.5 };
   u.riff.items.push(it);
   if (u.dekoNeu) delete u.dekoNeu[ref];
   const neu = pruefeAbzeichen(u); neu.forEach(b => toast(`Neues Abzeichen: ${BADGES[b].name}`, 'stern', 3200));
   return it;
 }
+// Kulissenstücke (DEKO[..].kulisse: groß, bis max-fach skalierbar) liegen immer hinter Tieren und kleinen Stücken
+const riffKulisse = it => it.kind === 'deko' && !!DEKO[it.ref] && !!DEKO[it.ref].kulisse;
+const riffZ = (it, y) => (riffKulisse(it) ? 5 + Math.round(y / 4) : Math.round(y * 10));
+const riffSMax = it => (it.kind === 'deko' && DEKO[it.ref] && DEKO[it.ref].max) || 2;
+const riffSMin = it => (riffSMax(it) > 2 ? 0.4 : 0.5);
+const riffSSchritt = it => (riffSMax(it) > 2 ? 0.3 : 0.15);
 const STUFENGROESSE = [1, 1.08, 1.2];                             // entwickelte Freunde sind im Riff etwas größer
-const riffBasis = it => (it.kind === 'fig' ? 17 * STUFENGROESSE[stufeVon(cur(), it.ref) - 1] : it.kind === 'myth' ? MYTH[it.ref].basis : 13) * it.s;     // Breite in Einheiten (Prozent einer Kachel)
+const riffBasis = it => (it.kind === 'fig' ? 17 * STUFENGROESSE[stufeVon(cur(), it.ref) - 1] : it.kind === 'myth' ? MYTH[it.ref].basis : ((DEKO[it.ref] && DEKO[it.ref].breit) || 13)) * it.s;     // Breite in Einheiten (Prozent einer Kachel)
 const riffLeft = (x, W) => `calc(${+(x - W.minX).toFixed(2)} * var(--u))`, riffTop = y => `calc(${+y.toFixed(2)} * var(--v))`;
 function riffItemHtml(it, W) {
   const sel = V.p.sel === it.id;
   const myth = it.kind === 'myth' ? MYTH[it.ref] : null, svg = it.kind === 'fig' ? figSvg(it.ref) : myth ? mythSvg(it.ref) : dekoSvg(it.ref);
   const a = LEBEN.ag.get(it.id);
-  return `<div class="ritem ${it.kind} ${it.kind === 'deko' ? 'd-' + it.ref : ''} ${myth ? 'm-' + it.ref + (myth.wesen ? ' wesen' : '') : ''} ${sel ? 'gew' : ''}" data-id="${it.id}" style="${myth ? '--mg:' + myth.glow + ';' : ''}left:${riffLeft(it.x, W)};top:${riffTop(it.y)};width:calc(${riffBasis(it)} * var(--u));z-index:${Math.round((it.y + (a ? a.oy : 0)) * 10)};--dl:${(hashStr(it.id) % 30) / 10}s"><div class="swim"${a ? ` style="transform:${riffTransform(a)}"` : ''}><div class="dr"><div class="fl" style="transform:${it.flip ? 'scaleX(-1)' : 'none'}"><div class="fx">${svg}</div></div></div></div></div>`;
+  return `<div class="ritem ${it.kind} ${it.kind === 'deko' ? 'd-' + it.ref + (riffKulisse(it) ? ' kulisse' : '') : ''} ${myth ? 'm-' + it.ref + (myth.wesen ? ' wesen' : '') : ''} ${sel ? 'gew' : ''}" data-id="${it.id}" style="${myth ? '--mg:' + myth.glow + ';' : ''}left:${riffLeft(it.x, W)};top:${riffTop(it.y)};width:calc(${riffBasis(it)} * var(--u));z-index:${riffZ(it, it.y + (a ? a.oy : 0))};--dl:${(hashStr(it.id) % 30) / 10}s"><div class="swim"${a ? ` style="transform:${riffTransform(a)}"` : ''}><div class="dr"><div class="fl" style="transform:${it.flip ? 'scaleX(-1)' : 'none'}"><div class="fx">${svg}</div></div></div></div></div>`;
 }
 const werkzeugTop = it => clamp(riffSicht(it).y - riffBasis(it) * RIFF.ratio - 11, 2, riffWelt(cur()).h - 22);
 function lagerHtml(u) {
@@ -4707,7 +4957,7 @@ function riffNach() {
   const bewege = () => {
     const p = pos(last), x = clamp(p.x - drag.dx, W.minX + 4, W.minX + W.w - 4), y = clamp(p.y - drag.dy, 22, W.h - 1);
     drag.it.x = x; drag.it.y = y;
-    drag.el.style.left = riffLeft(x, W); drag.el.style.top = riffTop(y); drag.el.style.zIndex = Math.round(y * 10);
+    drag.el.style.left = riffLeft(x, W); drag.el.style.top = riffTop(y); drag.el.style.zIndex = riffZ(drag.it, y);
   };
   const lauf = () => {                                            // am Rand festhalten scrollt die Ansicht mit
     if (!drag || !drag.moved) return;
@@ -4717,7 +4967,7 @@ function riffNach() {
     drag.raf = requestAnimationFrame(lauf);
   };
   b.addEventListener('pointerdown', e => {
-    if (e.target.closest('.werkzeug, .fragezeichen, .ereignisstern')) return;
+    if (e.target.closest('.werkzeug, .fragezeichen, .ereignisstern, .adventsgeschenk')) return;
     const el = e.target.closest('.ritem');
     if (!el) {                                                    // leeres Wasser: Touch scrollt von selbst, mit der Maus ziehen wir die Ansicht
       if (LEBEN.futterModus) { lebenFutterStreuen(pos(e)); return; }
@@ -4754,8 +5004,8 @@ function riffNach() {
   b.addEventListener('pointerup', ende); b.addEventListener('pointercancel', ende);
   b.addEventListener('click', e => {                              // Klick ins leere Wasser: Auswahl aufheben (ein Scrollen mit dem Finger löst keinen Klick aus)
     if (nachKlick) { nachKlick = false; return; }
-    if (!e.target.closest('.ritem, .werkzeug, .fragezeichen, .ereignisstern') && !LEBEN.futterModus && !V.p.sel) lebenLocken(pos(e));      // Tipp ins Wasser: Ringwelle, die nächsten Freunde schauen vorbei
-    if (!e.target.closest('.ritem, .werkzeug, .fragezeichen, .ereignisstern') && V.p.sel) { V.p.sel = null; render(); }
+    if (!e.target.closest('.ritem, .werkzeug, .fragezeichen, .ereignisstern, .adventsgeschenk') && !LEBEN.futterModus && !V.p.sel) lebenLocken(pos(e));      // Tipp ins Wasser: Ringwelle, die nächsten Freunde schauen vorbei
+    if (!e.target.closest('.ritem, .werkzeug, .fragezeichen, .ereignisstern, .adventsgeschenk') && V.p.sel) { V.p.sel = null; render(); }
   });
   lebenStart();
 }
@@ -4785,8 +5035,8 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && RIFF.vol
 AKT.riffAlles = () => { RIFF.alles = !RIFF.alles; render(); };
 AKT.riffNimm = el => { const it = riffSetze(el.dataset.k, el.dataset.v); V.p.sel = it.id; TON.spiel('tap'); sichere(); render(); };
 const riffSel = () => { const u = cur(); return u.riff.items.find(i => i.id === V.p.sel); };
-AKT.riffKlein = () => { const it = riffSel(); if (it) { it.s = clamp(it.s - 0.15, 0.5, 2); sichere(); render(); } };
-AKT.riffGross = () => { const it = riffSel(); if (it) { it.s = clamp(it.s + 0.15, 0.5, 2); sichere(); render(); } };
+AKT.riffKlein = () => { const it = riffSel(); if (it) { it.s = clamp(it.s - riffSSchritt(it), riffSMin(it), riffSMax(it)); sichere(); render(); } };
+AKT.riffGross = () => { const it = riffSel(); if (it) { it.s = clamp(it.s + riffSSchritt(it), riffSMin(it), riffSMax(it)); sichere(); render(); } };
 AKT.riffSpiegel = () => { const it = riffSel(); if (it) { it.flip = !it.flip; sichere(); render(); } };
 AKT.riffWeg = () => { const u = cur(); u.riff.items = u.riff.items.filter(i => i.id !== V.p.sel); V.p.sel = null; sichere(); render(); };
 AKT.riffHg = () => {
@@ -4797,7 +5047,7 @@ AKT.riffHgWahl = el => { cur().riff.bg = el.dataset.v; sichere(); schliesseBlatt
 AKT.laden = () => {
   const u = cur();
   zeigeBlatt(`<h2>Riff-Laden</h2><p class="zeile" style="margin:6px 0 12px"><span class="chip">${PERLE} <b class="zahl">${nf(u.perlen)}</b></span><span class="mut">Perlen verdienst du beim Lernen. Gekauftes kannst du gleich aufstellen oder im Lager aufheben.</span><button class="btn blau klein" data-a="riffWeiter">Mehr Platz im Riff</button></p>
-    <div class="laden">${Object.values(DEKO).sort((a, b) => a.preis - b.preis).map(d => { const frei = dekoFrei(u, d.id); return `<div class="ladenkachel"><div class="b">${dekoSvg(d.id)}</div>${esc(d.name)}${beliebtHtml(d.id)}${u.deko[d.id] ? `<div class="mut" style="font:500 13px Inter">im Besitz: ${u.deko[d.id]}</div>` : ''}<button class="btn gold klein" data-a="kaufen" data-v="${d.id}" ${u.perlen >= d.preis ? '' : 'disabled'}>${PERLE} ${d.preis}</button>${frei > 0 ? `<button class="btn gruen klein" data-a="dekoAufstellen" data-v="${d.id}">Aufstellen (${frei})</button>` : ''}</div>`; }).join('')}</div>`, { breit: 900 });
+    <div class="laden">${Object.values(DEKO).filter(d => !d.saison && dekoOffen(u, d.id)).sort((a, b) => a.preis - b.preis).map(d => { const frei = dekoFrei(u, d.id); return `<div class="ladenkachel"><div class="b">${dekoSvg(d.id)}</div>${esc(d.name)}${u.ladenNeu && u.ladenNeu[d.id] ? '<span class="neuband klein">NEU</span>' : ''}${beliebtHtml(d.id)}${u.deko[d.id] ? `<div class="mut" style="font:500 13px Inter">im Besitz: ${u.deko[d.id]}</div>` : ''}<button class="btn gold klein" data-a="kaufen" data-v="${d.id}" ${u.perlen >= d.preis ? '' : 'disabled'}>${PERLE} ${d.preis}</button>${frei > 0 ? `<button class="btn gruen klein" data-a="dekoAufstellen" data-v="${d.id}">Aufstellen (${frei})</button>` : ''}</div>`; }).join('')}${ladenVorschau(u)}</div>`, { breit: 900 });
 };
 const RICHTUNG = { l: ['←', 'Nach links'], r: ['→', 'Nach rechts'], d: ['↓', 'In die Tiefe'] };
 AKT.riffWeiter = () => {
@@ -4855,11 +5105,13 @@ const TEIL = {
   herz: '<svg viewBox="0 0 24 24"><path d="M12 21C4 15.500 3 10 3 8.500A4.800 4.800 0 0112 6.500 4.800 4.800 0 0121 8.500C21 10 20 15.500 12 21z" fill="#FF6B8A" stroke="#14253F" stroke-width="2" stroke-linejoin="round"/></svg>',
   stern: '<svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400 6.100 20.500l1.200-6.500L2.500 9.400l6.600-.9z" fill="#FFC83D" stroke="#14253F" stroke-width="2" stroke-linejoin="round"/></svg>',
   note: '<svg viewBox="0 0 24 24"><path d="M9 17.500V5.500l11-2v11" fill="none" stroke="#14253F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 17.500V5.500l11-2v11" fill="none" stroke="#FF9A2B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.500" cy="17.500" r="3.500" fill="#FF9A2B" stroke="#14253F" stroke-width="2"/><circle cx="17.500" cy="14.500" r="3.500" fill="#FF9A2B" stroke="#14253F" stroke-width="2"/></svg>',
-  zzz: '<b>Z</b>', blase: '', mampf: '<b>mampf!</b>', ring: '', leucht: '', sand: '',
+  zzz: '<b>Z</b>', blase: '', mampf: '<b>mampf!</b>', ring: '', leucht: '', sand: '', festlicht: '',
   glitzer: '<svg viewBox="0 0 24 24"><path d="M12 1Q13.600 10.400 23 12Q13.600 13.600 12 23Q10.400 13.600 1 12Q10.400 10.400 12 1Z" fill="#FFFFFF"/></svg>'
 };
+Object.assign(EMITTER, { vulkan: [1.1, 'blase', 46], seegraswiese: [0.18, 'blase', 24], muschelbank: [0.1, 'glitzer', 16], korallengarten: [0.12, 'blase', 30], saeulenruine: [0.12, 'glitzer', 22] });
 const LEBEN = { ag: new Map(), el: new Map(), emit: new Map(), futter: [], futterModus: false, raf: 0, zeit: 0, letzt: 0, nacht: false, nachtZeit: -99, wohl: [], wohlZeit: -99, rede: null, tonBis: 0, zieht: null, ambient: 0 };
 
+const NACHT_EMITTER = { hoehle: [0.22, 'zzz', 16] };                 // Gegenstände, die nur nachts etwas ausstoßen (das Höhlentier schnarcht)
 const lebenAn = u => (u.riff.leben !== undefined ? !!u.riff.leben : !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
 const lebenBeweglich = it => it.kind === 'fig' || (it.kind === 'myth' && !!MYTH[it.ref] && MYTH[it.ref].wesen);   // wer im Riff umherschwimmt: Freunde und mythische Fabelwesen
 mythIds().forEach(i => { const m = MYTH[i]; if (m.wesen) { BEWEGUNG['m_' + i] = m.bew; FREUDE_ANIM['m_' + i] = m.freude; m.emit = m.emit || [0.2, 'stern', 22]; } });
@@ -4916,7 +5168,7 @@ function lebenFreude(a, it, grund) {
   const el = lebenEl(it.id);
   if (el) { const fx = el.querySelector('.fx'); if (fx) { fx.className = 'fx'; void fx.offsetWidth; fx.className = 'fx f-' + pick(FREUDE_ANIM[a.art] || ['wippen']); } }
   const p = riffSicht(it), kopf = p.y - riffBasis(it) * RIFF.ratio * 0.95;
-  lebenTeil(pick(['herz', 'herz', 'stern', 'note']), p.x + (rand() - 0.5) * 6, kopf, { hoch: 16 + rand() * 8, w: (rand() - 0.5) * 16 });
+  lebenTeil(pick(grund === 'tanz' ? ['note', 'note', 'stern'] : ['herz', 'herz', 'stern', 'note']), p.x + (rand() - 0.5) * 6, kopf, { hoch: 16 + rand() * 8, w: (rand() - 0.5) * 16 });
   if (rand() < 0.55) lebenTeil(pick(['herz', 'stern']), p.x + (rand() - 0.5) * 12, kopf + 3, { hoch: 14 + rand() * 8, w: (rand() - 0.5) * 20 });
   lebenTon('freude', p);
   if (a.staunen) { const m = cur().riff.items.find(i => i.id === a.staunen); if (m) lebenTeil('glitzer', m.x + (rand() - 0.5) * 8, m.y - riffBasis(m) * RIFF.ratio * 0.55, { hoch: 12, w: (rand() - 0.5) * 10, dauer: 1.8, gross: 0.6 }); }
@@ -4965,7 +5217,7 @@ function lebenWaehle(a, it, u, G, nacht) {
   a.spielDeko = null; a.staunen = null; a.partner = null; a.gehen = false; a.tempoF = 1; a.hinterZ = null;
   if (nacht) {                                                     // Nachts schlafen alle, am liebsten bei ihrem Lieblingsplatz
     const d = lebenLieblingsziel(it, u, p, 130);
-    a.ziel = lebenKlemme(d ? { x: d.x + (rand() < 0.5 ? -1 : 1) * (7 + rand() * 7), y: d.y + 1 } : { x: it.x, y: it.y }, G);
+    a.ziel = lebenKlemme(d ? { x: d.x + (rand() < 0.5 ? -1 : 1) * (7 + rand() * 7), y: d.y + 1 } : lebenSchlafplatz(it, u), G);
     a.modus = 'gehe'; a.danach = 'schlafen'; return;
   }
   const f = lebenFutterNah(p, 95);
@@ -5008,13 +5260,14 @@ function lebenAktivitaet(a, it, u, G, p) {
   if (boden) opts.push([5, 'buddeln', null]);
   const frei = [];
   LEBEN.ag.forEach((o, id) => {
-    if (id === it.id || ['schlafen', 'jagen', 'fliehen', 'folgen', 'verstecken'].indexOf(o.modus) >= 0) return;
+    if (id === it.id || BESCHAEFTIGT.indexOf(o.modus) >= 0) return;
     const oi = u.riff.items.find(i => i.id === id); if (!oi) return;
     const q = riffSicht(oi), dd = Math.hypot(q.x - p.x, (q.y - p.y) * k);
     if (dd < 110) frei.push({ o, oi, dd });
   });
-  frei.sort((x, y) => x.dd - y.dd);
+  frei.sort((x, y) => (x.dd - freundBonus(u, it.ref, x.oi.ref)) - (y.dd - freundBonus(u, it.ref, y.oi.ref)));       // Freunde wirken näher
   if (frei.length && !boden) { opts.push([2, 'jagen', null]); opts.push([2, 'folgen', null]); }
+  lebenAktivitaet2(a, it, u, G, p, frei, opts);
   if (!opts.length) return false;
   let x = rand() * sum(opts.map(o => o[0])), w = opts[0];
   for (const o of opts) { if (x < o[0]) { w = o; break; } x -= o[0]; }
@@ -5023,21 +5276,100 @@ function lebenAktivitaet(a, it, u, G, p) {
   if (typ === 'staunen') { a.ziel = lebenKlemme({ x: d.x + seite * (10 + rand() * 6), y: d.y - 2 + rand() * 4 }, G); a.modus = 'gehe'; a.danach = 'verweilen'; a.staunen = d.id; return true; }
   if (typ === 'verstecken') { a.ziel = lebenKlemme({ x: d.x + (rand() - 0.5) * 3, y: d.y + 0.5 }, G); a.modus = 'gehe'; a.danach = 'verstecken'; a.hinterZ = Math.round(d.y * 10) - 1; return true; }
   if (typ === 'buddeln') { a.ziel = lebenKlemme({ x: it.x + (rand() * 2 - 1) * a.b.r, y: G.y1 - 1 }, G); a.modus = 'gehe'; a.danach = 'buddeln'; return true; }
+  if (lebenStarte2(typ, a, it, G, p, frei, seite)) return true;
   const n = frei[0];
   if (typ === 'jagen') {
     const bis = t + 6 + rand() * 3;
     a.modus = 'jagen'; a.partner = n.oi.id; a.bis = bis; a.gehen = true; a.tempoF = 1.7; a.fangT = t + 1.5;
     n.o.modus = 'fliehen'; n.o.partner = it.id; n.o.bis = bis; n.o.gehen = true; n.o.tempoF = 1.8; n.o.ziel = null; n.o.danach = '';
+    freundschaftPlus(cur(), it.ref, n.oi.ref, 'jagen');
     return true;
   }
   a.modus = 'folgen'; a.partner = n.oi.id; a.bis = t + 9 + rand() * 6; a.gehen = true; a.tempoF = 1; a.off = seite * (9 + rand() * 6);
+  freundschaftPlus(cur(), it.ref, n.oi.ref, 'folgen');
   return true;
 }
 function lebenAktEnde(a, it, froh) {
   const t = LEBEN.zeit, o = a.partner && LEBEN.ag.get(a.partner);
-  if (o && o.partner === it.id && (o.modus === 'fliehen' || o.modus === 'jagen')) { o.modus = 'bleiben'; o.bis = t + 0.5 + rand() * 1.5; o.partner = null; o.gehen = false; o.tempoF = 1; }
+  if (o && o.partner === it.id && ['fliehen', 'jagen', 'kuscheln', 'rennen'].indexOf(o.modus) >= 0) { o.modus = 'bleiben'; o.bis = t + 0.5 + rand() * 1.5; o.partner = null; o.gehen = false; o.tempoF = 1; }
   a.modus = 'bleiben'; a.bis = t + 0.6 + rand() * 1.8; a.partner = null; a.gehen = false; a.tempoF = 1; a.hinterZ = null; a.ziel = null; a.danach = '';
   if (froh) lebenFreude(a, it, 'ort');
+}
+// ---------- Noch mehr Verhalten (V04): tanzen, Wettschwimmen, kuscheln, aus dem Wasser springen; essen mit Mund, gähnen, Blasen pusten ----------
+const BESCHAEFTIGT = ['schlafen', 'jagen', 'fliehen', 'folgen', 'verstecken', 'tanzen', 'rennen', 'kuscheln', 'essen'];
+const SPRINGER = ['delfin', 'orca', 'narwal', 'clown', 'kugel', 'manta'];
+function lebenAktivitaet2(a, it, u, G, p, frei, opts) {                 // ergänzt die Auswahl in lebenAktivitaet um weitere Möglichkeiten
+  const boden = a.b.typ === 'krabbler';
+  if (SPRINGER.indexOf(a.art) >= 0 && !boden) opts.push([2, 'springen', null]);
+  if (frei.length >= 2) opts.push([2, 'tanzen', null]);
+  if (frei.length >= 1 && !boden) opts.push([1.5, 'rennen', null]);
+  if (frei.length >= 1) opts.push([1.5, 'kuscheln', null]);
+  if (frei.length >= 1 && freundStufe(freundPunkte(u, it.ref, frei[0].oi.ref)) === 2) opts.push([2.5, 'kuscheln', null]);   // beste Freunde kuscheln gern
+}
+function lebenStarte2(typ, a, it, G, p, frei, seite) {                 // true, wenn die Aktivität gestartet wurde
+  const t = LEBEN.zeit, k = RIFF.v / RIFF.u, n = frei[0];
+  if (typ === 'springen') { a.ziel = lebenKlemme({ x: it.x + (rand() * 2 - 1) * 20, y: G.y0 + 12 }, G); a.modus = 'gehe'; a.danach = 'springen'; return true; }
+  if (typ === 'tanzen') {
+    const bis = t + 6 + rand() * 3;
+    [a].concat(frei.slice(0, 2).map(x => x.o)).forEach(o => { o.modus = 'tanzen'; o.bis = bis; o.naechste = t + 0.2 + rand() * 0.5; o.ziel = null; o.danach = ''; o.gehen = false; o.partner = null; });
+    const grp = [it].concat(frei.slice(0, 2).map(x => x.oi));
+    for (let i = 0; i < grp.length; i++) for (let j = i + 1; j < grp.length; j++) freundschaftPlus(cur(), grp[i].ref, grp[j].ref, 'tanzen');
+    return true;
+  }
+  if (typ === 'rennen') {
+    const q = riffSicht(n.oi), x = clamp(p.x + seite * (42 + rand() * 28), G.x0, G.x1), y = clamp(p.y, G.y0, G.y1);
+    const bis = t + 14;
+    a.modus = 'rennen'; a.partner = n.oi.id; a.ziel = { x, y }; a.gehen = true; a.tempoF = 1.5 + rand() * 0.4; a.bis = bis; a.fertig = false;
+    n.o.modus = 'rennen'; n.o.partner = it.id; n.o.ziel = { x, y: clamp(q.y, G.y0, G.y1) }; n.o.gehen = true; n.o.tempoF = 1.4 + rand() * 0.4; n.o.bis = bis; n.o.fertig = false; n.o.danach = '';
+    freundschaftPlus(cur(), it.ref, n.oi.ref, 'rennen');
+    return true;
+  }
+  if (typ === 'kuscheln') {
+    const q = riffSicht(n.oi);
+    a.ziel = lebenKlemme({ x: q.x + seite * 7, y: q.y }, G); a.modus = 'gehe'; a.danach = 'kuscheln'; a.partner = n.oi.id;
+    n.o.modus = 'kuscheln'; n.o.partner = it.id; n.o.bis = t + 16; n.o.naechste = t + 99; n.o.ziel = null; n.o.danach = ''; n.o.gehen = false;
+    freundschaftPlus(cur(), it.ref, n.oi.ref, 'kuscheln');
+    return true;
+  }
+  void k; return false;
+}
+function lebenSprung(a, it) {                                          // aus dem Wasser springen: Bogen, Wellen, Blasen
+  const e0 = lebenEl(it.id), p = riffSicht(it);
+  if (e0) { const fx = e0.querySelector('.fx'); if (fx) { fx.className = 'fx'; void fx.offsetWidth; fx.className = 'fx f-bogen'; } }
+  lebenTeil('ring', p.x, p.y - 3, { dauer: 1.3 });
+  for (let i = 0; i < 4; i++) lebenTeil('blase', p.x + (rand() - 0.5) * 8, p.y, { hoch: 10 + rand() * 10, w: (rand() - 0.5) * 14, dauer: 1.6, gross: 0.6 });
+  lebenTon('blubb', p);
+  setTimeout(() => { const q = riffSicht(it); lebenTeil('ring', q.x, q.y - 3, { dauer: 1.3 }); lebenTon('blubb', q); }, 1150);
+}
+function lebenSchritt2(a, it, u, G, k, t) {                            // Handler der neuen Modi (aus lebenSchritt aufgerufen)
+  if (a.modus === 'essen') {
+    if (t >= a.naechste) { const p = riffSicht(it); lebenTeil('mampf', p.x, p.y - riffBasis(it) * RIFF.ratio * 0.8, { hoch: 10, dauer: 1 }); a.naechste = t + 0.7; }
+    if (t >= a.bis) { a.modus = 'bleiben'; a.bis = t + 0.4 + rand() * 0.8; if (rand() < 0.6) lebenFreude(a, it, 'futter'); }
+  } else if (a.modus === 'tanzen') {
+    if (t >= a.bis) lebenAktEnde(a, it, true);
+    else if (t >= a.naechste) { lebenFreude(a, it, 'tanz'); a.naechste = t + 0.9 + rand() * 0.5; }
+  } else if (a.modus === 'kuscheln') {
+    if (t >= a.bis) lebenAktEnde(a, it, true);
+    else if (t >= a.naechste) {
+      const p = riffSicht(it); lebenTeil('herz', p.x + (rand() - 0.5) * 4, p.y - riffBasis(it) * RIFF.ratio * 0.95, { hoch: 14, w: (rand() - 0.5) * 8, dauer: 1.8, gross: 0.9 });
+      a.naechste = t + 1.1 + rand() * 0.4;
+    }
+  } else if (a.modus === 'rennen') {
+    const o = a.partner && LEBEN.ag.get(a.partner);
+    if (a.fertig) { a.gehen = false; if (t >= a.bis) { a.fertig = false; lebenAktEnde(a, it, false); } return; }
+    if (!a.ziel || t >= a.bis || !o) { lebenAktEnde(a, it, false); return; }
+    a.gehen = true;
+    const q = riffSicht(it);
+    if (Math.hypot(a.ziel.x - q.x, (a.ziel.y - q.y) * k) < 4) {
+      const gewonnen = !o.fertig; a.fertig = true; a.bis = t + 1.4; a.ziel = null;
+      if (gewonnen) { lebenFreude(a, it, 'ort'); for (let i = 0; i < 3; i++) lebenTeil('stern', q.x + (rand() - 0.5) * 10, q.y - riffBasis(it) * RIFF.ratio * 0.9, { hoch: 14 + rand() * 8, w: (rand() - 0.5) * 18, dauer: 1.8 }); }
+      else { const e0 = lebenEl(it.id); if (e0) { const fx = e0.querySelector('.fx'); if (fx) { fx.className = 'fx'; void fx.offsetWidth; fx.className = 'fx f-wackeln'; } } }
+    }
+  }
+}
+function lebenBlubbern(a, it) {                                         // Blasen aus dem Mund
+  const p = riffSicht(it);
+  for (let i = 0; i < 3; i++) setTimeout(() => lebenTeil('blase', p.x + (rand() - 0.5) * 5, p.y - riffBasis(it) * RIFF.ratio * 0.5, { hoch: 12 + rand() * 10, w: (rand() - 0.5) * 12, dauer: 2.2, gross: 0.55 }), i * 160);
 }
 function lebenAnkunft(a, it) {
   const t = LEBEN.zeit;
@@ -5045,13 +5377,19 @@ function lebenAnkunft(a, it) {
   else if (a.danach === 'verstecken') { a.modus = 'verstecken'; a.bis = t + 6 + rand() * 7; a.naechste = t + 2.5; }
   else if (a.danach === 'buddeln') { a.modus = 'buddeln'; a.bis = t + 3 + rand() * 3; a.naechste = t; }
   else if (a.danach === 'schlafen') { a.modus = 'schlafen'; a.bis = 1e9; a.naechste = t + 0.8; }
-  else if (a.danach === 'fressen') { lebenFressen(a, it); a.modus = 'bleiben'; a.bis = t + 0.5; }
+  else if (a.danach === 'fressen') { lebenFressen(a, it); a.modus = 'essen'; a.bis = t + 1.5 + rand() * 0.8; a.naechste = t + 0.5; }
+  else if (a.danach === 'springen') { lebenSprung(a, it); a.modus = 'bleiben'; a.bis = t + 2 + rand(); }
+  else if (a.danach === 'kuscheln') {
+    const o = a.partner && LEBEN.ag.get(a.partner), bis = t + 5 + rand() * 2;
+    a.modus = 'kuscheln'; a.bis = bis; a.naechste = t + 0.2;
+    if (o) { o.bis = bis; o.naechste = t + 0.7; }
+  }
   else { a.modus = 'bleiben'; a.bis = t + 0.8 + rand() * 3; }
   a.danach = '';
 }
 function lebenFressen(a, it) {
   const i = LEBEN.futter.indexOf(a.futter);
-  if (i >= 0) { const f = LEBEN.futter.splice(i, 1)[0]; if (f.el) f.el.remove(); const p = riffSicht(it); lebenTeil('mampf', p.x, p.y - riffBasis(it) * RIFF.ratio * 0.8, { hoch: 10, dauer: 1.2 }); lebenTon('blubb', p); if (rand() < 0.5) lebenFreude(a, it, 'futter'); }
+  if (i >= 0) { const f = LEBEN.futter.splice(i, 1)[0]; if (f.el) f.el.remove(); const p = riffSicht(it); lebenTeil('mampf', p.x, p.y - riffBasis(it) * RIFF.ratio * 0.8, { hoch: 10, dauer: 1.2 }); lebenTon('blubb', p); }
   a.fressenBis = LEBEN.zeit + 0.4; a.futter = null;
 }
 
@@ -5076,6 +5414,8 @@ function lebenSchritt(a, it, u, dt, G, nacht, k, sel) {
     else if (t >= a.naechste) { lebenFreude(a, it, 'ort'); a.naechste = t + 3 + rand() * 3; }
   } else if (a.modus === 'schlafen') {
     if (t >= a.naechste) { const p = riffSicht(it); if (lebenSichtbar(p)) lebenTeil('zzz', p.x + 3, p.y - riffBasis(it) * RIFF.ratio * 0.9, { hoch: 14, w: 5, dauer: 2.4 }); a.naechste = t + 3.2; }
+  } else if (['essen', 'tanzen', 'kuscheln', 'rennen'].indexOf(a.modus) >= 0) {
+    lebenSchritt2(a, it, u, G, k, t);
   } else if (a.modus === 'verstecken') {                                           // hinter Deko versteckt, lugt ab und zu hervor
     if (t >= a.bis) lebenAktEnde(a, it, true);
     else if (t >= a.naechste) { lebenFreude(a, it, 'versteck'); a.naechste = t + 2.6 + rand() * 2; }
@@ -5128,15 +5468,21 @@ function lebenAnwenden(a, it, el) {
     const fx = el.querySelector('.fx');
     if (fx) { if (schlaf) fx.className = 'fx schlaf'; else if (fx.classList.contains('schlaf')) fx.classList.remove('schlaf'); }
   }
-  if (!schlaf && a.modus !== 'verstecken') {                                           // Leerlauf: blinzeln (manchmal doppelt), ab und zu strecken
+  const isst = a.modus === 'essen';                                                    // Essen: Mund kaut
+  if (a.ic !== isst || a.tx === '') { a.ic = isst; const fx0 = el.querySelector('.fx'); if (fx0) fx0.classList.toggle('isst', isst); }
+  if (!schlaf && a.modus !== 'verstecken' && !isst) {                                  // Leerlauf: blinzeln (manchmal doppelt), strecken, gähnen, Blasen pusten
     if (a.blinkT == null) a.blinkT = LEBEN.zeit + 1 + rand() * 5;
     if (LEBEN.zeit >= a.blinkT) {
       const fx = el.querySelector('.fx');
       if (fx && !/ f-/.test(fx.className)) {
-        if (rand() < 0.1) { fx.className = 'fx f-strecken'; a.blinkT = LEBEN.zeit + 5 + rand() * 5; }
+        const w = rand();
+        if (w < 0.06) { fx.className = 'fx f-strecken'; a.blinkT = LEBEN.zeit + 5 + rand() * 5; }
+        else if (w < 0.11) { fx.classList.add('gaehnt'); a.kl = 'gaehnt'; a.klEnde = LEBEN.zeit + 1.5; a.blinkT = LEBEN.zeit + 6 + rand() * 6; }
+        else if (w < 0.17) { fx.classList.add('blubbert'); a.kl = 'blubbert'; a.klEnde = LEBEN.zeit + 0.9; a.blinkT = LEBEN.zeit + 5 + rand() * 6; lebenBlubbern(a, it); }
         else { fx.classList.add('blink'); a.blinkEnde = LEBEN.zeit + 0.16; a.blinkT = LEBEN.zeit + (rand() < 0.2 ? 0.4 : 2 + rand() * 5); }
       } else a.blinkT = LEBEN.zeit + 1;
     }
+    if (a.klEnde && LEBEN.zeit >= a.klEnde) { a.klEnde = 0; const fx = el.querySelector('.fx'); if (fx && a.kl) fx.classList.remove(a.kl); }
     if (a.blinkEnde && LEBEN.zeit >= a.blinkEnde) { a.blinkEnde = 0; const fx = el.querySelector('.fx'); if (fx) fx.classList.remove('blink'); }
   }
   const hop = a.b.typ === 'krabbler' && Math.abs(a.vx) > 0.8 ? Math.abs(Math.sin(LEBEN.zeit * 11)) * -3 : 0;
@@ -5165,7 +5511,7 @@ function lebenFalte(it) {                                           // beim Zieh
   it.x = clamp(it.x + a.ox, W.minX + 4, W.minX + W.w - 4); it.y = clamp(it.y + a.oy, 22, W.h - 1);
   a.ox = a.oy = a.vx = a.vy = 0; a.tilt = 0; a.tx = '';
   const el = lebenEl(it.id);
-  if (el) { el.style.transform = 'none'; const ri = el.parentNode; ri.style.left = riffLeft(it.x, W); ri.style.top = riffTop(it.y); ri.style.zIndex = Math.round(it.y * 10); }
+  if (el) { el.style.transform = 'none'; const ri = el.parentNode; ri.style.left = riffLeft(it.x, W); ri.style.top = riffTop(it.y); ri.style.zIndex = riffZ(it, it.y); }
 }
 
 // ---------- Futter ----------
@@ -5208,7 +5554,9 @@ function lebenGruss(it) {
   }
   let text = null, wort = null;
   const w = riffWohl(u).find(x => x.fig === it);
+  const bf = besterFreund(u, it.ref);
   if (w) text = `${DEKO[w.deko.ref].name}! Hier fühle ich mich wohl.`;
+  else if (bf && rand() < 0.3) text = `${kurzName(bf)} ist mein bester Freund!`;
   else {
     wort = lebenWort(u);
     if (wort && rand() < 0.65) text = wort.text;
@@ -5239,7 +5587,9 @@ function lebenRedeZeigen() {
 function lebenEmitter(u, dt) {
   u.riff.items.forEach(it => {
     if (it.kind !== 'deko' && it.kind !== 'myth') return;
-    const e = it.kind === 'deko' ? EMITTER[it.ref] : MYTH[it.ref].emit; if (!e) return;
+    let e = it.kind === 'deko' ? EMITTER[it.ref] : MYTH[it.ref].emit;
+    if (LEBEN.nacht && it.kind === 'deko' && NACHT_EMITTER[it.ref]) e = NACHT_EMITTER[it.ref];
+    if (!e) return;
     let st = LEBEN.emit.get(it.id); if (!st) { st = { n: rand() * 2 }; LEBEN.emit.set(it.id, st); }
     st.n -= dt;
     if (st.n > 0) return;
@@ -5248,6 +5598,14 @@ function lebenEmitter(u, dt) {
     if (!lebenSichtbar(pe)) return;
     lebenTeil(e[1], pe.x + (rand() - 0.5) * 4, pe.y - riffBasis(it) * RIFF.ratio * 0.9 + rand() * 4, { hoch: e[2] * (0.6 + rand() * 0.8), w: 4 + rand() * 8, dauer: 2.8 + rand() * 2.4, gross: 0.5 + rand() * 0.9 });
   });
+  if (LEBEN.advent) {                                               // Adventszeit: festliches Leuchtplankton (gold, rot, grün) treibt nach oben
+    LEBEN.schneeT = (LEBEN.schneeT || 0) - dt;
+    if (LEBEN.schneeT <= 0) {
+      LEBEN.schneeT = 0.35 + rand() * 0.45;
+      const w = $('#riffwrap'), b = $('#buehne');
+      if (w && b) { const W = riffWelt(u), wr = w.getBoundingClientRect(), br = b.getBoundingClientRect(); const x = W.minX + (wr.left + rand() * wr.width - br.left - 6) / RIFF.u, y = (Math.min(wr.bottom, br.bottom - 6) - br.top - 6) / RIFF.v - 4 - rand() * 50; lebenTeil('festlicht', x, y, { hoch: 18 + rand() * 26, w: (rand() - 0.5) * 24, dauer: 7 + rand() * 4, gross: 0.6 + rand() * 0.8 }); }
+    }
+  }
   if (LEBEN.nacht) {                                                // nachts: leuchtendes Plankton treibt durchs Wasser
     LEBEN.leuchtT = (LEBEN.leuchtT || 0) - dt;
     if (LEBEN.leuchtT <= 0) {
@@ -5305,6 +5663,7 @@ function lebenStart() {                                             // nach jede
   if (LEBEN.ereToken && b) b.appendChild(LEBEN.ereToken.el);                      // der goldene Stern bleibt beim Neuzeichnen
   if (EG && !$('#ereignis')) EG = null;
   if (lebenAn(u)) { LEBEN.letzt = 0; LEBEN.raf = requestAnimationFrame(lebenTick); }
+  adventRiff(u);                                                     // Adventszeit: Baum, Kranz-Kerzen, Kalender
 }
 
 // ---------- Knöpfe ----------
@@ -5412,16 +5771,137 @@ AKT.riffFragenAn = () => {
   if (LEBEN.fragenModus) LEBEN.fzNext = LEBEN.zeit + 1.5;                              // das erste „?“ kommt gleich
 };
 
+/* ===== 14zx-freunde.js ===== */
+'use strict';
+// ---------- Freundschaften zwischen den Tieren ----------
+// Wer oft zusammen kuschelt, tanzt, um die Wette schwimmt, Fangen spielt oder hinterherschwimmt, sammelt Freundschaftspunkte (u.freundschaft['a|b']).
+// Ab FREUNDSCHAFT.freunde Punkten sind die beiden Freunde, ab FREUNDSCHAFT.beste beste Freunde. Beste Freunde suchen sich öfter gegenseitig aus,
+// kuscheln lieber, schlafen nachts nebeneinander (wenn kein Lieblingsplatz in der Nähe ist) und erzählen voneinander. Zu sehen im Album.
+const FREUNDSCHAFT = { freunde: 10, beste: 25, punkte: { kuscheln: 3, tanzen: 2, rennen: 1, jagen: 1, folgen: 1 } };
+const paarKey = (a, b) => [a, b].sort().join('|');
+const kurzName = ref => (FIG[ref] ? FIG[ref].name.split(' ')[0] : MYTH[ref] ? MYTH[ref].name.split(' ').slice(-1)[0] : ref);
+const freundPunkte = (u, a, b) => ((u.freundschaft || {})[paarKey(a, b)] || 0);
+const freundStufe = p => (p >= FREUNDSCHAFT.beste ? 2 : p >= FREUNDSCHAFT.freunde ? 1 : 0);
+function freundschaftPlus(u, a, b, art) {                           // Punkte für ein gemeinsames Erlebnis; meldet neue Freundschaften
+  if (!a || !b || a === b) return;
+  const fs = (u.freundschaft = u.freundschaft || {}), k = paarKey(a, b), alt = fs[k] || 0, neu = alt + (FREUNDSCHAFT.punkte[art] || 1);
+  fs[k] = neu;
+  const st0 = freundStufe(alt), st1 = freundStufe(neu);
+  if (st1 > st0) {
+    toast(st1 === 2 ? `${kurzName(a)} und ${kurzName(b)} sind jetzt beste Freunde!` : `${kurzName(a)} und ${kurzName(b)} sind jetzt Freunde.`, 'stern', 3800);
+    TON.spiel(st1 === 2 ? 'selten' : 'perle');
+    pruefeAbzeichen(u).forEach(x => toast(`Neues Abzeichen: ${BADGES[x].name}`, 'stern', 3200));
+  }
+  sichere();
+}
+function freundeVon(u, ref) {                                       // → [{ ref, punkte, stufe }] absteigend
+  return Object.keys(u.freundschaft || {}).filter(k => k.split('|').indexOf(ref) >= 0)
+    .map(k => { const o = k.split('|').find(x => x !== ref) || ref; const p = u.freundschaft[k]; return { ref: o, punkte: p, stufe: freundStufe(p) }; })
+    .filter(x => x.stufe > 0).sort((x, y) => y.punkte - x.punkte);
+}
+const besterFreund = (u, ref) => { const f = freundeVon(u, ref).find(x => x.stufe === 2); return f ? f.ref : null; };
+const freundBonus = (u, a, b) => [0, 25, 60][freundStufe(freundPunkte(u, a, b))];   // so viel „näher“ wirkt ein Freund bei der Partnerwahl (Einheiten)
+function freundschaftHtml(ref) {                                    // für das Album
+  const u = cur(), f = freundeVon(u, ref); if (!f.length) return '';
+  const beste = f.filter(x => x.stufe === 2).map(x => kurzName(x.ref)), freunde = f.filter(x => x.stufe === 1).map(x => kurzName(x.ref));
+  return `<p class="mut freundzeile" style="font-size:14px;margin:0 0 8px">${beste.length ? `<span class="herzchen">♥</span> Beste Freunde: <b>${esc(beste.join(', '))}</b>` : ''}${beste.length && freunde.length ? ' · ' : ''}${freunde.length ? `Freunde: <b>${esc(freunde.join(', '))}</b>` : ''}</p>`;
+}
+function lebenSchlafplatz(it, u) {                                   // nachts neben dem besten Freund (dessen Heimatplatz), sonst am eigenen Platz
+  const bf = besterFreund(u, it.ref), o = bf && u.riff.items.find(i => (i.kind === 'fig' || i.kind === 'myth') && i.ref === bf);
+  return o ? { x: o.x + (it.id < o.id ? -8 : 8), y: o.y } : { x: it.x, y: it.y };
+}
+
+/* ===== 14zy-advent.js ===== */
+'use strict';
+// ---------- Advents- und Weihnachtszeit im Riff (vom 1. Advent bis zum 6. Januar) ----------
+// • Beim ersten Besuch im Riff stellen die Freunde einen Unterwasser-Weihnachtsbaum auf (wächst, Kugeln und Lichter erscheinen, alle schwimmen hin)
+//   und legen einen Adventskranz ins Lager. Am Kranz leuchten so viele Perlen, wie Adventssonntage vorbei sind.
+// • Adventskalender (1.–24. Dezember): unter dem Baum liegt ein Geschenk; jedes Türchen bringt eine Kleinigkeit, am 6., 13. und 20. ein Saison-Stück,
+//   am 24. eine Schatzmuschel. Verpasste Türchen lassen sich später öffnen (kein Druck).
+// • Die Freunde tragen Weihnachtsmützen (mit Perle), festliches Leuchtplankton in Gold, Rot und Grün treibt durchs Wasser.
+//   Alles bleibt unter Wasser stimmig: kein Schnee, keine Flammen (der Kranz hat Leuchtperlen in Muscheln).
+// Gespeichert: u.saison['advent<Jahr>'] = { baum, tuer: { Tag: true } }.
+const ADVENT_TUER = { 6: { deko: 'geschenke' }, 13: { deko: 'zuckerstange' }, 20: { deko: 'glitzerkugel' }, 24: { schatz: 1 } };
+function adventDaten(d) {                                           // d = 'JJJJ-MM-TT' → { an, jahr, kerzen (0–4), tag (1–24 oder 0), erster }
+  const [y, m, t] = d.split('-').map(Number);
+  const jahr = m === 1 ? y - 1 : y;
+  const x = new Date(Date.UTC(jahr, 11, 24));
+  const vierter = `${jahr}-12-${String(24 - x.getUTCDay()).padStart(2, '0')}`;  // 4. Advent: Sonntag am oder vor dem 24.12.
+  const erster = addTage(vierter, -21), advente = [0, 7, 14, 21].map(k => addTage(erster, k));
+  const an = (m === 1 && t <= 6) || (y === jahr && d >= erster);
+  return { an, jahr, kerzen: !an ? 0 : m === 1 ? 4 : advente.filter(a => a <= d).length, tag: m === 12 && t <= 24 ? t : 0, erster };
+}
+const adventStand = (u, jahr) => { const s = (u.saison = u.saison || {}); return (s['advent' + jahr] = s['advent' + jahr] || { baum: false, tuer: {} }); };
+function adventOffen(u, a) {                                         // Türchen, die bis heute geöffnet werden dürfen und noch zu sind
+  if (!a.an) return [];
+  const mon = heute().slice(5, 7), bis = a.tag || (mon === '12' || mon === '01' ? 24 : 0);       // nach Heiligabend dürfen alle 24 Türchen auf, im November noch keins
+  const st = adventStand(u, a.jahr), out = [];
+  for (let i = 1; i <= bis; i++) if (!st.tuer[i]) out.push(i);
+  return out;
+}
+function adventRiff(u) {                                            // nach jedem Zeichnen des Riffs (aus lebenStart)
+  const b = $('#buehne'); if (!b) return;
+  const a = adventDaten(heute());
+  LEBEN.advent = a.an;
+  b.classList.toggle('advent', a.an);
+  for (let k = 0; k <= 4; k++) b.classList.toggle('kerzen-' + k, a.an && a.kerzen === k);
+  if (!a.an) return;
+  const st = adventStand(u, a.jahr);
+  if (!st.baum) { adventBaumAufstellen(u, st); return; }
+  const offen = adventOffen(u, a);
+  if (!offen.length) return;
+  const W = riffWelt(u), baum = u.riff.items.find(i => i.kind === 'deko' && i.ref === 'weihnachtsbaum');
+  const x = baum ? baum.x + 9 * (baum.s || 1) : 50, y = baum ? Math.min(baum.y, W.h - 2) : 92;
+  const el = document.createElement('button');
+  el.className = 'adventsgeschenk'; el.dataset.a = 'adventTuer'; el.setAttribute('aria-label', 'Adventskalender: Türchen öffnen');
+  el.style.left = riffLeft(x, W); el.style.top = riffTop(y);
+  el.innerHTML = `${paketSvg(3)}<b>${offen[0]}</b>${offen.length > 1 ? `<i>${offen.length}</i>` : ''}`;
+  b.appendChild(el);
+}
+function adventBaumAufstellen(u, st) {                              // die Freunde stellen den Baum auf
+  st.baum = true;
+  u.deko.weihnachtsbaum = (u.deko.weihnachtsbaum || 0) + 1;
+  u.deko.adventskranz = (u.deko.adventskranz || 0) + 1; (u.dekoNeu = u.dekoNeu || {}).adventskranz = true;
+  const it = { id: uid(), kind: 'deko', ref: 'weihnachtsbaum', x: 50, y: 93, s: DEKO.weihnachtsbaum.start, flip: false };
+  u.riff.items.push(it);
+  sichere();
+  setTimeout(() => {                                                 // erst nach dem laufenden Zeichnen neu zeichnen (keine verschachtelte Schleife)
+    if (V.name !== 'riff') return;
+    render();
+    const el = document.querySelector(`.ritem[data-id="${it.id}"]`);
+    if (el) { el.classList.add('aufbau'); setTimeout(() => el.classList.remove('aufbau'), 4500); }
+  }, 0);
+  TON.spiel('selten'); setTimeout(() => TON.spiel('legende'), 1900);
+  setTimeout(() => { if (V.name === 'riff') { lebenLocken({ x: it.x, y: it.y - 14 }); FX.konfetti(70); } }, 900);
+  toast('Frohe Adventszeit! Deine Freunde haben einen Weihnachtsbaum aufgestellt. Ein Adventskranz liegt im Lager.', 'stern', 6500);
+}
+AKT.adventTuer = () => {
+  const u = cur(), a = adventDaten(heute()), offen = adventOffen(u, a); if (!offen.length) return;
+  const tag = offen[0], st = adventStand(u, a.jahr), inhalt = ADVENT_TUER[tag] || (tag % 2 ? { perlen: 2 } : { funken: 1 });
+  st.tuer[tag] = true;
+  let bild = '', text = '';
+  if (inhalt.deko) { u.deko[inhalt.deko] = (u.deko[inhalt.deko] || 0) + 1; (u.dekoNeu = u.dekoNeu || {})[inhalt.deko] = true; bild = dekoSvg(inhalt.deko); text = `${DEKO[inhalt.deko].name}! Es wartet im Lager.`; }
+  else if (inhalt.schatz) { u.muscheln.schatz += inhalt.schatz; bild = muschelSvg('schatz'); text = 'Eine Schatzmuschel! Frohe Weihnachten!'; }
+  else if (inhalt.perlen) { u.perlen += inhalt.perlen; bild = `<span class="adventgross">${PERLE}</span>`; text = `+${inhalt.perlen} Perlen`; }
+  else { u.funken = funkenStand(u) + inhalt.funken; bild = `<span class="adventgross">${FUNKE}</span>`; text = `+${inhalt.funken} Korallenfunke`; }
+  u.stats.advent = (u.stats.advent || 0) + 1;
+  pruefeAbzeichen(u).forEach(b => toast(`Neues Abzeichen: ${BADGES[b].name}`, 'stern', 3200));
+  sichere(); perlenAnzeige(u);
+  TON.spiel(tag === 24 ? 'legende' : 'muschelAuf'); FX.konfetti(tag === 24 ? 160 : 50);
+  zeigeBlatt(`<div class="adventblatt"><div class="tuernr">${tag}</div><h2>${tag === 24 ? 'Frohe Weihnachten!' : `Türchen ${tag}`}</h2><div class="adventbild">${bild}</div><p>${esc(text)}</p>
+    <div class="zeile" style="justify-content:center"><button class="btn gruen gross" data-a="blattZu">Schön!</button></div></div>`, { breit: 420, onZu: () => { if (V.name === 'riff') render(); } });
+};
+
 /* ===== 14zz-ereignis.js ===== */
 'use strict';
 // ---------- Überraschungs-Ereignisse im Riff: ganz selten ein kleines Geschicklichkeitsspiel mit Bonus ----------
-// Ein goldener Stern taucht im Wasser auf (höchstens einmal am Tag, nach mindestens 90 s im Riff, Würfel alle 10 s mit 1,2 % Chance, also etwa alle 15–30 Minuten im Riff
-// einmal, im Schnitt viel seltener). Antippen öffnet eine Karte mit den Regeln, „Los!“ startet 12 Sekunden Spiel:
+// Ein goldener Stern taucht im Wasser auf (höchstens einmal am Tag, nach mindestens 60 s im Riff, Würfel alle 10 s mit 2 % Chance
+// einmal, im Schnitt viel seltener). Antippen öffnet eine Karte mit den Regeln, „Los!“ startet 30 Sekunden Spiel:
 //   Blasenregen      – leuchtende Blasen antippen, bevor sie oben ankommen; goldene zählen 3, Seeigel kosten 2 Punkte
 //   Goldener Krebs   – ein goldener Krebs flitzt über den Sand; je öfter man ihn trifft, desto schneller wird er
-// Bonus nach Sternen (0–3): 1 / 2 / 4 / 6 Perlen, bei 3 Sternen zusätzlich 3 Korallenfunken. Bewusst klein, damit die Perlen aus den Lektionen ihren Wert behalten.
+// Bonus nach Sternen (0–3): 1 / 3 / 5 / 8 Perlen, bei 3 Sternen zusätzlich 4 Korallenfunken. Bewusst klein, damit die Perlen aus den Lektionen ihren Wert behalten.
 // Abschalten: Ich → Einstellungen → „Überraschungen im Riff“ (u.set.ereignisse = false).
-const EREIGNIS = { chance: 0.012, takt: 10, minSek: 90, dauer: 12, perlen: [1, 2, 4, 6], funken: [0, 0, 0, 3], sterne: { blasen: [10, 20, 30], krebs: [4, 8, 12] } };
+const EREIGNIS = { chance: 0.02, takt: 10, minSek: 60, dauer: 30, perlen: [1, 3, 5, 8], funken: [0, 0, 0, 4], sterne: { blasen: [25, 50, 75], krebs: [10, 20, 30] } };
 const ereignisSterne = (spiel, punkte) => EREIGNIS.sterne[spiel].filter(s => punkte >= s).length;
 let EG = null;                                                      // laufendes Ereignis: { spiel, phase: intro | laeuft | ende, punkte, … }
 

@@ -43,7 +43,7 @@ const check = (n, c, e) => { if (c) ok++; else { bad++; console.log('FEHLER:', n
   check('Läuft flüssig (≥ 30 Bilder/s im Test)', fps >= 30, fps);
 
   // ---------- Lieblingsplatz: Mimo mag die Anemone ----------
-  await ev(`window.__rand0 = rand; rand = () => 0.06;`);           // Zufall zahm: wählt immer den Lieblingsplatz
+  await ev(`window.__rand0 = rand; rand = () => 0.06; LEBEN.ag.forEach((a, id) => { if (id !== __ids.mimo) { a.modus = 'bleiben'; a.bis = 1e9; a.partner = null; } else { a.modus = 'bleiben'; a.bis = 0; a.partner = null; } });`);           // Zufall zahm: wählt immer den Lieblingsplatz; die anderen ruhen
   let besucht = false, verweilt = false;
   for (let i = 0; i < 70 && !(besucht && verweilt); i++) {
     await t.warte(500);
@@ -132,7 +132,7 @@ const check = (n, c, e) => { if (c) ok++; else { bad++; console.log('FEHLER:', n
   await t.klick('[data-a="blattZu"]');
   await ev(`gehe('riff'); AKT.laden();`);
   await t.warte(300);
-  check('Laden: „Beliebt bei“ an den Stücken, 19 Stücke', (await page.$$('.ladenkachel .beliebt')).length >= 10 && (await page.$$('.ladenkachel')).length === 19, (await page.$$('.ladenkachel')).length);
+  check('Laden: „Beliebt bei“ an den Stücken, 19 Stücke frei und 1 Vorschau (noch keine Lerntage)', (await page.$$('.ladenkachel .beliebt')).length >= 10 && (await page.$$('.ladenkachel:not(.gesperrt)')).length === 19 && (await page.$$('.ladenkachel.gesperrt')).length === 1, (await page.$$('.ladenkachel')).length);
   await t.bild('l4-laden');
   await t.klick('[data-a="blattZu"]');
 

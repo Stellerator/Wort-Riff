@@ -290,7 +290,7 @@ check('Alter Stand ohne Funken-Feld: 0', run('(() => { const u = neuerNutzer("Al
 
 // ---------- Lebendiges Riff: Lieblingsplätze, Wohlfühlen ----------
 check('Jede Figur hat einen Lieblings-Gegenstand, alle gibt es als Deko', run('figIds().every(i => lieblingVon(i).length >= 1 && lieblingVon(i).every(d => !!DEKO[d]))'));
-check('Es gibt 19 Deko-Stücke, jedes mit Preis und Bild', run('Object.keys(DEKO).length === 19 && Object.values(DEKO).every(d => d.preis > 0 && d.svg.includes("<svg"))'));
+check('Es gibt 34 Deko-Stücke, jedes mit Preis und Bild', run('Object.keys(DEKO).length === 34 && Object.values(DEKO).every(d => d.preis > 0 && d.svg.includes("<svg"))'));
 check('Jedes Deko-Stück ist bei mindestens einer Figur beliebt', run('Object.keys(DEKO).every(d => lieblingBei(d).length >= 1)'));
 check('Jede Art hat eine Bewegungsart im Riff', true);
 run(`(() => { const u = neuerNutzer('Wohl', 'finn'); const it = (kind, ref, x, y) => { const o = { id: uid(), kind, ref, x, y, s: 1, flip: false }; u.riff.items.push(o); return o; };

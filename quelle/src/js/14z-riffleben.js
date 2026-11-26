@@ -20,11 +20,13 @@ const TEIL = {
   herz: '<svg viewBox="0 0 24 24"><path d="M12 21C4 15.500 3 10 3 8.500A4.800 4.800 0 0112 6.500 4.800 4.800 0 0121 8.500C21 10 20 15.500 12 21z" fill="#FF6B8A" stroke="#14253F" stroke-width="2" stroke-linejoin="round"/></svg>',
   stern: '<svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400 6.100 20.500l1.200-6.500L2.500 9.400l6.600-.9z" fill="#FFC83D" stroke="#14253F" stroke-width="2" stroke-linejoin="round"/></svg>',
   note: '<svg viewBox="0 0 24 24"><path d="M9 17.500V5.500l11-2v11" fill="none" stroke="#14253F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 17.500V5.500l11-2v11" fill="none" stroke="#FF9A2B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.500" cy="17.500" r="3.500" fill="#FF9A2B" stroke="#14253F" stroke-width="2"/><circle cx="17.500" cy="14.500" r="3.500" fill="#FF9A2B" stroke="#14253F" stroke-width="2"/></svg>',
-  zzz: '<b>Z</b>', blase: '', mampf: '<b>mampf!</b>', ring: '', leucht: '', sand: '',
+  zzz: '<b>Z</b>', blase: '', mampf: '<b>mampf!</b>', ring: '', leucht: '', sand: '', festlicht: '',
   glitzer: '<svg viewBox="0 0 24 24"><path d="M12 1Q13.600 10.400 23 12Q13.600 13.600 12 23Q10.400 13.600 1 12Q10.400 10.400 12 1Z" fill="#FFFFFF"/></svg>'
 };
+Object.assign(EMITTER, { vulkan: [1.1, 'blase', 46], seegraswiese: [0.18, 'blase', 24], muschelbank: [0.1, 'glitzer', 16], korallengarten: [0.12, 'blase', 30], saeulenruine: [0.12, 'glitzer', 22] });
 const LEBEN = { ag: new Map(), el: new Map(), emit: new Map(), futter: [], futterModus: false, raf: 0, zeit: 0, letzt: 0, nacht: false, nachtZeit: -99, wohl: [], wohlZeit: -99, rede: null, tonBis: 0, zieht: null, ambient: 0 };
 
+const NACHT_EMITTER = { hoehle: [0.22, 'zzz', 16] };                 // Gegenstände, die nur nachts etwas ausstoßen (das Höhlentier schnarcht)
 const lebenAn = u => (u.riff.leben !== undefined ? !!u.riff.leben : !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
 const lebenBeweglich = it => it.kind === 'fig' || (it.kind === 'myth' && !!MYTH[it.ref] && MYTH[it.ref].wesen);   // wer im Riff umherschwimmt: Freunde und mythische Fabelwesen
 mythIds().forEach(i => { const m = MYTH[i]; if (m.wesen) { BEWEGUNG['m_' + i] = m.bew; FREUDE_ANIM['m_' + i] = m.freude; m.emit = m.emit || [0.2, 'stern', 22]; } });
@@ -81,7 +83,7 @@ function lebenFreude(a, it, grund) {
   const el = lebenEl(it.id);
   if (el) { const fx = el.querySelector('.fx'); if (fx) { fx.className = 'fx'; void fx.offsetWidth; fx.className = 'fx f-' + pick(FREUDE_ANIM[a.art] || ['wippen']); } }
   const p = riffSicht(it), kopf = p.y - riffBasis(it) * RIFF.ratio * 0.95;
-  lebenTeil(pick(['herz', 'herz', 'stern', 'note']), p.x + (rand() - 0.5) * 6, kopf, { hoch: 16 + rand() * 8, w: (rand() - 0.5) * 16 });
+  lebenTeil(pick(grund === 'tanz' ? ['note', 'note', 'stern'] : ['herz', 'herz', 'stern', 'note']), p.x + (rand() - 0.5) * 6, kopf, { hoch: 16 + rand() * 8, w: (rand() - 0.5) * 16 });
   if (rand() < 0.55) lebenTeil(pick(['herz', 'stern']), p.x + (rand() - 0.5) * 12, kopf + 3, { hoch: 14 + rand() * 8, w: (rand() - 0.5) * 20 });
   lebenTon('freude', p);
   if (a.staunen) { const m = cur().riff.items.find(i => i.id === a.staunen); if (m) lebenTeil('glitzer', m.x + (rand() - 0.5) * 8, m.y - riffBasis(m) * RIFF.ratio * 0.55, { hoch: 12, w: (rand() - 0.5) * 10, dauer: 1.8, gross: 0.6 }); }
@@ -130,7 +132,7 @@ function lebenWaehle(a, it, u, G, nacht) {
   a.spielDeko = null; a.staunen = null; a.partner = null; a.gehen = false; a.tempoF = 1; a.hinterZ = null;
   if (nacht) {                                                     // Nachts schlafen alle, am liebsten bei ihrem Lieblingsplatz
     const d = lebenLieblingsziel(it, u, p, 130);
-    a.ziel = lebenKlemme(d ? { x: d.x + (rand() < 0.5 ? -1 : 1) * (7 + rand() * 7), y: d.y + 1 } : { x: it.x, y: it.y }, G);
+    a.ziel = lebenKlemme(d ? { x: d.x + (rand() < 0.5 ? -1 : 1) * (7 + rand() * 7), y: d.y + 1 } : lebenSchlafplatz(it, u), G);
     a.modus = 'gehe'; a.danach = 'schlafen'; return;
   }
   const f = lebenFutterNah(p, 95);
@@ -173,13 +175,14 @@ function lebenAktivitaet(a, it, u, G, p) {
   if (boden) opts.push([5, 'buddeln', null]);
   const frei = [];
   LEBEN.ag.forEach((o, id) => {
-    if (id === it.id || ['schlafen', 'jagen', 'fliehen', 'folgen', 'verstecken'].indexOf(o.modus) >= 0) return;
+    if (id === it.id || BESCHAEFTIGT.indexOf(o.modus) >= 0) return;
     const oi = u.riff.items.find(i => i.id === id); if (!oi) return;
     const q = riffSicht(oi), dd = Math.hypot(q.x - p.x, (q.y - p.y) * k);
     if (dd < 110) frei.push({ o, oi, dd });
   });
-  frei.sort((x, y) => x.dd - y.dd);
+  frei.sort((x, y) => (x.dd - freundBonus(u, it.ref, x.oi.ref)) - (y.dd - freundBonus(u, it.ref, y.oi.ref)));       // Freunde wirken näher
   if (frei.length && !boden) { opts.push([2, 'jagen', null]); opts.push([2, 'folgen', null]); }
+  lebenAktivitaet2(a, it, u, G, p, frei, opts);
   if (!opts.length) return false;
   let x = rand() * sum(opts.map(o => o[0])), w = opts[0];
   for (const o of opts) { if (x < o[0]) { w = o; break; } x -= o[0]; }
@@ -188,21 +191,100 @@ function lebenAktivitaet(a, it, u, G, p) {
   if (typ === 'staunen') { a.ziel = lebenKlemme({ x: d.x + seite * (10 + rand() * 6), y: d.y - 2 + rand() * 4 }, G); a.modus = 'gehe'; a.danach = 'verweilen'; a.staunen = d.id; return true; }
   if (typ === 'verstecken') { a.ziel = lebenKlemme({ x: d.x + (rand() - 0.5) * 3, y: d.y + 0.5 }, G); a.modus = 'gehe'; a.danach = 'verstecken'; a.hinterZ = Math.round(d.y * 10) - 1; return true; }
   if (typ === 'buddeln') { a.ziel = lebenKlemme({ x: it.x + (rand() * 2 - 1) * a.b.r, y: G.y1 - 1 }, G); a.modus = 'gehe'; a.danach = 'buddeln'; return true; }
+  if (lebenStarte2(typ, a, it, G, p, frei, seite)) return true;
   const n = frei[0];
   if (typ === 'jagen') {
     const bis = t + 6 + rand() * 3;
     a.modus = 'jagen'; a.partner = n.oi.id; a.bis = bis; a.gehen = true; a.tempoF = 1.7; a.fangT = t + 1.5;
     n.o.modus = 'fliehen'; n.o.partner = it.id; n.o.bis = bis; n.o.gehen = true; n.o.tempoF = 1.8; n.o.ziel = null; n.o.danach = '';
+    freundschaftPlus(cur(), it.ref, n.oi.ref, 'jagen');
     return true;
   }
   a.modus = 'folgen'; a.partner = n.oi.id; a.bis = t + 9 + rand() * 6; a.gehen = true; a.tempoF = 1; a.off = seite * (9 + rand() * 6);
+  freundschaftPlus(cur(), it.ref, n.oi.ref, 'folgen');
   return true;
 }
 function lebenAktEnde(a, it, froh) {
   const t = LEBEN.zeit, o = a.partner && LEBEN.ag.get(a.partner);
-  if (o && o.partner === it.id && (o.modus === 'fliehen' || o.modus === 'jagen')) { o.modus = 'bleiben'; o.bis = t + 0.5 + rand() * 1.5; o.partner = null; o.gehen = false; o.tempoF = 1; }
+  if (o && o.partner === it.id && ['fliehen', 'jagen', 'kuscheln', 'rennen'].indexOf(o.modus) >= 0) { o.modus = 'bleiben'; o.bis = t + 0.5 + rand() * 1.5; o.partner = null; o.gehen = false; o.tempoF = 1; }
   a.modus = 'bleiben'; a.bis = t + 0.6 + rand() * 1.8; a.partner = null; a.gehen = false; a.tempoF = 1; a.hinterZ = null; a.ziel = null; a.danach = '';
   if (froh) lebenFreude(a, it, 'ort');
+}
+// ---------- Noch mehr Verhalten (V04): tanzen, Wettschwimmen, kuscheln, aus dem Wasser springen; essen mit Mund, gähnen, Blasen pusten ----------
+const BESCHAEFTIGT = ['schlafen', 'jagen', 'fliehen', 'folgen', 'verstecken', 'tanzen', 'rennen', 'kuscheln', 'essen'];
+const SPRINGER = ['delfin', 'orca', 'narwal', 'clown', 'kugel', 'manta'];
+function lebenAktivitaet2(a, it, u, G, p, frei, opts) {                 // ergänzt die Auswahl in lebenAktivitaet um weitere Möglichkeiten
+  const boden = a.b.typ === 'krabbler';
+  if (SPRINGER.indexOf(a.art) >= 0 && !boden) opts.push([2, 'springen', null]);
+  if (frei.length >= 2) opts.push([2, 'tanzen', null]);
+  if (frei.length >= 1 && !boden) opts.push([1.5, 'rennen', null]);
+  if (frei.length >= 1) opts.push([1.5, 'kuscheln', null]);
+  if (frei.length >= 1 && freundStufe(freundPunkte(u, it.ref, frei[0].oi.ref)) === 2) opts.push([2.5, 'kuscheln', null]);   // beste Freunde kuscheln gern
+}
+function lebenStarte2(typ, a, it, G, p, frei, seite) {                 // true, wenn die Aktivität gestartet wurde
+  const t = LEBEN.zeit, k = RIFF.v / RIFF.u, n = frei[0];
+  if (typ === 'springen') { a.ziel = lebenKlemme({ x: it.x + (rand() * 2 - 1) * 20, y: G.y0 + 12 }, G); a.modus = 'gehe'; a.danach = 'springen'; return true; }
+  if (typ === 'tanzen') {
+    const bis = t + 6 + rand() * 3;
+    [a].concat(frei.slice(0, 2).map(x => x.o)).forEach(o => { o.modus = 'tanzen'; o.bis = bis; o.naechste = t + 0.2 + rand() * 0.5; o.ziel = null; o.danach = ''; o.gehen = false; o.partner = null; });
+    const grp = [it].concat(frei.slice(0, 2).map(x => x.oi));
+    for (let i = 0; i < grp.length; i++) for (let j = i + 1; j < grp.length; j++) freundschaftPlus(cur(), grp[i].ref, grp[j].ref, 'tanzen');
+    return true;
+  }
+  if (typ === 'rennen') {
+    const q = riffSicht(n.oi), x = clamp(p.x + seite * (42 + rand() * 28), G.x0, G.x1), y = clamp(p.y, G.y0, G.y1);
+    const bis = t + 14;
+    a.modus = 'rennen'; a.partner = n.oi.id; a.ziel = { x, y }; a.gehen = true; a.tempoF = 1.5 + rand() * 0.4; a.bis = bis; a.fertig = false;
+    n.o.modus = 'rennen'; n.o.partner = it.id; n.o.ziel = { x, y: clamp(q.y, G.y0, G.y1) }; n.o.gehen = true; n.o.tempoF = 1.4 + rand() * 0.4; n.o.bis = bis; n.o.fertig = false; n.o.danach = '';
+    freundschaftPlus(cur(), it.ref, n.oi.ref, 'rennen');
+    return true;
+  }
+  if (typ === 'kuscheln') {
+    const q = riffSicht(n.oi);
+    a.ziel = lebenKlemme({ x: q.x + seite * 7, y: q.y }, G); a.modus = 'gehe'; a.danach = 'kuscheln'; a.partner = n.oi.id;
+    n.o.modus = 'kuscheln'; n.o.partner = it.id; n.o.bis = t + 16; n.o.naechste = t + 99; n.o.ziel = null; n.o.danach = ''; n.o.gehen = false;
+    freundschaftPlus(cur(), it.ref, n.oi.ref, 'kuscheln');
+    return true;
+  }
+  void k; return false;
+}
+function lebenSprung(a, it) {                                          // aus dem Wasser springen: Bogen, Wellen, Blasen
+  const e0 = lebenEl(it.id), p = riffSicht(it);
+  if (e0) { const fx = e0.querySelector('.fx'); if (fx) { fx.className = 'fx'; void fx.offsetWidth; fx.className = 'fx f-bogen'; } }
+  lebenTeil('ring', p.x, p.y - 3, { dauer: 1.3 });
+  for (let i = 0; i < 4; i++) lebenTeil('blase', p.x + (rand() - 0.5) * 8, p.y, { hoch: 10 + rand() * 10, w: (rand() - 0.5) * 14, dauer: 1.6, gross: 0.6 });
+  lebenTon('blubb', p);
+  setTimeout(() => { const q = riffSicht(it); lebenTeil('ring', q.x, q.y - 3, { dauer: 1.3 }); lebenTon('blubb', q); }, 1150);
+}
+function lebenSchritt2(a, it, u, G, k, t) {                            // Handler der neuen Modi (aus lebenSchritt aufgerufen)
+  if (a.modus === 'essen') {
+    if (t >= a.naechste) { const p = riffSicht(it); lebenTeil('mampf', p.x, p.y - riffBasis(it) * RIFF.ratio * 0.8, { hoch: 10, dauer: 1 }); a.naechste = t + 0.7; }
+    if (t >= a.bis) { a.modus = 'bleiben'; a.bis = t + 0.4 + rand() * 0.8; if (rand() < 0.6) lebenFreude(a, it, 'futter'); }
+  } else if (a.modus === 'tanzen') {
+    if (t >= a.bis) lebenAktEnde(a, it, true);
+    else if (t >= a.naechste) { lebenFreude(a, it, 'tanz'); a.naechste = t + 0.9 + rand() * 0.5; }
+  } else if (a.modus === 'kuscheln') {
+    if (t >= a.bis) lebenAktEnde(a, it, true);
+    else if (t >= a.naechste) {
+      const p = riffSicht(it); lebenTeil('herz', p.x + (rand() - 0.5) * 4, p.y - riffBasis(it) * RIFF.ratio * 0.95, { hoch: 14, w: (rand() - 0.5) * 8, dauer: 1.8, gross: 0.9 });
+      a.naechste = t + 1.1 + rand() * 0.4;
+    }
+  } else if (a.modus === 'rennen') {
+    const o = a.partner && LEBEN.ag.get(a.partner);
+    if (a.fertig) { a.gehen = false; if (t >= a.bis) { a.fertig = false; lebenAktEnde(a, it, false); } return; }
+    if (!a.ziel || t >= a.bis || !o) { lebenAktEnde(a, it, false); return; }
+    a.gehen = true;
+    const q = riffSicht(it);
+    if (Math.hypot(a.ziel.x - q.x, (a.ziel.y - q.y) * k) < 4) {
+      const gewonnen = !o.fertig; a.fertig = true; a.bis = t + 1.4; a.ziel = null;
+      if (gewonnen) { lebenFreude(a, it, 'ort'); for (let i = 0; i < 3; i++) lebenTeil('stern', q.x + (rand() - 0.5) * 10, q.y - riffBasis(it) * RIFF.ratio * 0.9, { hoch: 14 + rand() * 8, w: (rand() - 0.5) * 18, dauer: 1.8 }); }
+      else { const e0 = lebenEl(it.id); if (e0) { const fx = e0.querySelector('.fx'); if (fx) { fx.className = 'fx'; void fx.offsetWidth; fx.className = 'fx f-wackeln'; } } }
+    }
+  }
+}
+function lebenBlubbern(a, it) {                                         // Blasen aus dem Mund
+  const p = riffSicht(it);
+  for (let i = 0; i < 3; i++) setTimeout(() => lebenTeil('blase', p.x + (rand() - 0.5) * 5, p.y - riffBasis(it) * RIFF.ratio * 0.5, { hoch: 12 + rand() * 10, w: (rand() - 0.5) * 12, dauer: 2.2, gross: 0.55 }), i * 160);
 }
 function lebenAnkunft(a, it) {
   const t = LEBEN.zeit;
@@ -210,13 +292,19 @@ function lebenAnkunft(a, it) {
   else if (a.danach === 'verstecken') { a.modus = 'verstecken'; a.bis = t + 6 + rand() * 7; a.naechste = t + 2.5; }
   else if (a.danach === 'buddeln') { a.modus = 'buddeln'; a.bis = t + 3 + rand() * 3; a.naechste = t; }
   else if (a.danach === 'schlafen') { a.modus = 'schlafen'; a.bis = 1e9; a.naechste = t + 0.8; }
-  else if (a.danach === 'fressen') { lebenFressen(a, it); a.modus = 'bleiben'; a.bis = t + 0.5; }
+  else if (a.danach === 'fressen') { lebenFressen(a, it); a.modus = 'essen'; a.bis = t + 1.5 + rand() * 0.8; a.naechste = t + 0.5; }
+  else if (a.danach === 'springen') { lebenSprung(a, it); a.modus = 'bleiben'; a.bis = t + 2 + rand(); }
+  else if (a.danach === 'kuscheln') {
+    const o = a.partner && LEBEN.ag.get(a.partner), bis = t + 5 + rand() * 2;
+    a.modus = 'kuscheln'; a.bis = bis; a.naechste = t + 0.2;
+    if (o) { o.bis = bis; o.naechste = t + 0.7; }
+  }
   else { a.modus = 'bleiben'; a.bis = t + 0.8 + rand() * 3; }
   a.danach = '';
 }
 function lebenFressen(a, it) {
   const i = LEBEN.futter.indexOf(a.futter);
-  if (i >= 0) { const f = LEBEN.futter.splice(i, 1)[0]; if (f.el) f.el.remove(); const p = riffSicht(it); lebenTeil('mampf', p.x, p.y - riffBasis(it) * RIFF.ratio * 0.8, { hoch: 10, dauer: 1.2 }); lebenTon('blubb', p); if (rand() < 0.5) lebenFreude(a, it, 'futter'); }
+  if (i >= 0) { const f = LEBEN.futter.splice(i, 1)[0]; if (f.el) f.el.remove(); const p = riffSicht(it); lebenTeil('mampf', p.x, p.y - riffBasis(it) * RIFF.ratio * 0.8, { hoch: 10, dauer: 1.2 }); lebenTon('blubb', p); }
   a.fressenBis = LEBEN.zeit + 0.4; a.futter = null;
 }
 
@@ -241,6 +329,8 @@ function lebenSchritt(a, it, u, dt, G, nacht, k, sel) {
     else if (t >= a.naechste) { lebenFreude(a, it, 'ort'); a.naechste = t + 3 + rand() * 3; }
   } else if (a.modus === 'schlafen') {
     if (t >= a.naechste) { const p = riffSicht(it); if (lebenSichtbar(p)) lebenTeil('zzz', p.x + 3, p.y - riffBasis(it) * RIFF.ratio * 0.9, { hoch: 14, w: 5, dauer: 2.4 }); a.naechste = t + 3.2; }
+  } else if (['essen', 'tanzen', 'kuscheln', 'rennen'].indexOf(a.modus) >= 0) {
+    lebenSchritt2(a, it, u, G, k, t);
   } else if (a.modus === 'verstecken') {                                           // hinter Deko versteckt, lugt ab und zu hervor
     if (t >= a.bis) lebenAktEnde(a, it, true);
     else if (t >= a.naechste) { lebenFreude(a, it, 'versteck'); a.naechste = t + 2.6 + rand() * 2; }
@@ -293,15 +383,21 @@ function lebenAnwenden(a, it, el) {
     const fx = el.querySelector('.fx');
     if (fx) { if (schlaf) fx.className = 'fx schlaf'; else if (fx.classList.contains('schlaf')) fx.classList.remove('schlaf'); }
   }
-  if (!schlaf && a.modus !== 'verstecken') {                                           // Leerlauf: blinzeln (manchmal doppelt), ab und zu strecken
+  const isst = a.modus === 'essen';                                                    // Essen: Mund kaut
+  if (a.ic !== isst || a.tx === '') { a.ic = isst; const fx0 = el.querySelector('.fx'); if (fx0) fx0.classList.toggle('isst', isst); }
+  if (!schlaf && a.modus !== 'verstecken' && !isst) {                                  // Leerlauf: blinzeln (manchmal doppelt), strecken, gähnen, Blasen pusten
     if (a.blinkT == null) a.blinkT = LEBEN.zeit + 1 + rand() * 5;
     if (LEBEN.zeit >= a.blinkT) {
       const fx = el.querySelector('.fx');
       if (fx && !/ f-/.test(fx.className)) {
-        if (rand() < 0.1) { fx.className = 'fx f-strecken'; a.blinkT = LEBEN.zeit + 5 + rand() * 5; }
+        const w = rand();
+        if (w < 0.06) { fx.className = 'fx f-strecken'; a.blinkT = LEBEN.zeit + 5 + rand() * 5; }
+        else if (w < 0.11) { fx.classList.add('gaehnt'); a.kl = 'gaehnt'; a.klEnde = LEBEN.zeit + 1.5; a.blinkT = LEBEN.zeit + 6 + rand() * 6; }
+        else if (w < 0.17) { fx.classList.add('blubbert'); a.kl = 'blubbert'; a.klEnde = LEBEN.zeit + 0.9; a.blinkT = LEBEN.zeit + 5 + rand() * 6; lebenBlubbern(a, it); }
         else { fx.classList.add('blink'); a.blinkEnde = LEBEN.zeit + 0.16; a.blinkT = LEBEN.zeit + (rand() < 0.2 ? 0.4 : 2 + rand() * 5); }
       } else a.blinkT = LEBEN.zeit + 1;
     }
+    if (a.klEnde && LEBEN.zeit >= a.klEnde) { a.klEnde = 0; const fx = el.querySelector('.fx'); if (fx && a.kl) fx.classList.remove(a.kl); }
     if (a.blinkEnde && LEBEN.zeit >= a.blinkEnde) { a.blinkEnde = 0; const fx = el.querySelector('.fx'); if (fx) fx.classList.remove('blink'); }
   }
   const hop = a.b.typ === 'krabbler' && Math.abs(a.vx) > 0.8 ? Math.abs(Math.sin(LEBEN.zeit * 11)) * -3 : 0;
@@ -330,7 +426,7 @@ function lebenFalte(it) {                                           // beim Zieh
   it.x = clamp(it.x + a.ox, W.minX + 4, W.minX + W.w - 4); it.y = clamp(it.y + a.oy, 22, W.h - 1);
   a.ox = a.oy = a.vx = a.vy = 0; a.tilt = 0; a.tx = '';
   const el = lebenEl(it.id);
-  if (el) { el.style.transform = 'none'; const ri = el.parentNode; ri.style.left = riffLeft(it.x, W); ri.style.top = riffTop(it.y); ri.style.zIndex = Math.round(it.y * 10); }
+  if (el) { el.style.transform = 'none'; const ri = el.parentNode; ri.style.left = riffLeft(it.x, W); ri.style.top = riffTop(it.y); ri.style.zIndex = riffZ(it, it.y); }
 }
 
 // ---------- Futter ----------
@@ -373,7 +469,9 @@ function lebenGruss(it) {
   }
   let text = null, wort = null;
   const w = riffWohl(u).find(x => x.fig === it);
+  const bf = besterFreund(u, it.ref);
   if (w) text = `${DEKO[w.deko.ref].name}! Hier fühle ich mich wohl.`;
+  else if (bf && rand() < 0.3) text = `${kurzName(bf)} ist mein bester Freund!`;
   else {
     wort = lebenWort(u);
     if (wort && rand() < 0.65) text = wort.text;
@@ -404,7 +502,9 @@ function lebenRedeZeigen() {
 function lebenEmitter(u, dt) {
   u.riff.items.forEach(it => {
     if (it.kind !== 'deko' && it.kind !== 'myth') return;
-    const e = it.kind === 'deko' ? EMITTER[it.ref] : MYTH[it.ref].emit; if (!e) return;
+    let e = it.kind === 'deko' ? EMITTER[it.ref] : MYTH[it.ref].emit;
+    if (LEBEN.nacht && it.kind === 'deko' && NACHT_EMITTER[it.ref]) e = NACHT_EMITTER[it.ref];
+    if (!e) return;
     let st = LEBEN.emit.get(it.id); if (!st) { st = { n: rand() * 2 }; LEBEN.emit.set(it.id, st); }
     st.n -= dt;
     if (st.n > 0) return;
@@ -413,6 +513,14 @@ function lebenEmitter(u, dt) {
     if (!lebenSichtbar(pe)) return;
     lebenTeil(e[1], pe.x + (rand() - 0.5) * 4, pe.y - riffBasis(it) * RIFF.ratio * 0.9 + rand() * 4, { hoch: e[2] * (0.6 + rand() * 0.8), w: 4 + rand() * 8, dauer: 2.8 + rand() * 2.4, gross: 0.5 + rand() * 0.9 });
   });
+  if (LEBEN.advent) {                                               // Adventszeit: festliches Leuchtplankton (gold, rot, grün) treibt nach oben
+    LEBEN.schneeT = (LEBEN.schneeT || 0) - dt;
+    if (LEBEN.schneeT <= 0) {
+      LEBEN.schneeT = 0.35 + rand() * 0.45;
+      const w = $('#riffwrap'), b = $('#buehne');
+      if (w && b) { const W = riffWelt(u), wr = w.getBoundingClientRect(), br = b.getBoundingClientRect(); const x = W.minX + (wr.left + rand() * wr.width - br.left - 6) / RIFF.u, y = (Math.min(wr.bottom, br.bottom - 6) - br.top - 6) / RIFF.v - 4 - rand() * 50; lebenTeil('festlicht', x, y, { hoch: 18 + rand() * 26, w: (rand() - 0.5) * 24, dauer: 7 + rand() * 4, gross: 0.6 + rand() * 0.8 }); }
+    }
+  }
   if (LEBEN.nacht) {                                                // nachts: leuchtendes Plankton treibt durchs Wasser
     LEBEN.leuchtT = (LEBEN.leuchtT || 0) - dt;
     if (LEBEN.leuchtT <= 0) {
@@ -470,6 +578,7 @@ function lebenStart() {                                             // nach jede
   if (LEBEN.ereToken && b) b.appendChild(LEBEN.ereToken.el);                      // der goldene Stern bleibt beim Neuzeichnen
   if (EG && !$('#ereignis')) EG = null;
   if (lebenAn(u)) { LEBEN.letzt = 0; LEBEN.raf = requestAnimationFrame(lebenTick); }
+  adventRiff(u);                                                     // Adventszeit: Baum, Kranz-Kerzen, Kalender
 }
 
 // ---------- Knöpfe ----------

@@ -150,7 +150,7 @@ AKT.figDetail = el => {
   const staerken = b.stern >= 5 ? '<p class="mut" style="font-size:14px;margin-top:10px">Volle Freundschaft! Mehr geht nicht.</p>'
     : `<div class="zeile w" style="margin-top:12px"><button class="btn gold klein" data-a="sternKaufen" data-v="${id}" ${funk >= kost ? '' : 'disabled'}>${FUNKE} ${kost} · Stern stärken</button><span class="mut" style="font-size:14px">${[3, 5].includes(b.stern + 1) ? '<b>Mit dem nächsten Stern entwickelt er sich weiter!</b> ' : ''}Du hast ${nf(funk)} Korallenfunken.</span></div>`;
   zeigeBlatt(`<div class="detail" style="${st}"><div class="gross">${figSvg(id)}</div><div style="flex:1;min-width:250px"><span class="chip" style="background:${RC(f.rar)};color:#fff">${RAR[f.rar].name}</span> <span class="chip klein">${f.serie}</span>
-    <h2 style="margin:8px 0 4px">${esc(figName(id, stufe))}</h2><p class="mut" style="margin-bottom:10px">${esc(f.text)}</p>${lieblingHtml(id)}
+    <h2 style="margin:8px 0 4px">${esc(figName(id, stufe))}</h2><p class="mut" style="margin-bottom:10px">${esc(f.text)}</p>${lieblingHtml(id)}${freundschaftHtml(id)}
     <p style="font:600 24px Fredoka;letter-spacing:2px">${sterneHtml(b.stern)}</p><p class="mut" style="font-size:14px">${b.n}× gefunden${naechster ? ` · auch der ${naechster}. Fund bringt einen Stern` : ''}</p>
     ${staerken}
     <div class="evoreihe">${reihe}</div>
@@ -251,20 +251,26 @@ function riffSetze(kind, ref) {
     x = W.minX + ((wr.left + wr.width / 2) - (br.left + 6)) / RIFF.u + (rand() - 0.5) * 40;
     y = (Math.min(wr.bottom, br.bottom - 6) - (br.top + 6)) / RIFF.v - 6 - rand() * 36;
   }
-  const it = { id: uid(), kind, ref, x: clamp(x, W.minX + 8, W.minX + W.w - 8), y: clamp(y, 30, W.h - 2), s: 1, flip: rand() < 0.5 };
+  const it = { id: uid(), kind, ref, x: clamp(x, W.minX + 8, W.minX + W.w - 8), y: clamp(y, 30, W.h - 2), s: (kind === 'deko' && DEKO[ref] && DEKO[ref].start) || 1, flip: rand() < 0.5 };
   u.riff.items.push(it);
   if (u.dekoNeu) delete u.dekoNeu[ref];
   const neu = pruefeAbzeichen(u); neu.forEach(b => toast(`Neues Abzeichen: ${BADGES[b].name}`, 'stern', 3200));
   return it;
 }
+// Kulissenstücke (DEKO[..].kulisse: groß, bis max-fach skalierbar) liegen immer hinter Tieren und kleinen Stücken
+const riffKulisse = it => it.kind === 'deko' && !!DEKO[it.ref] && !!DEKO[it.ref].kulisse;
+const riffZ = (it, y) => (riffKulisse(it) ? 5 + Math.round(y / 4) : Math.round(y * 10));
+const riffSMax = it => (it.kind === 'deko' && DEKO[it.ref] && DEKO[it.ref].max) || 2;
+const riffSMin = it => (riffSMax(it) > 2 ? 0.4 : 0.5);
+const riffSSchritt = it => (riffSMax(it) > 2 ? 0.3 : 0.15);
 const STUFENGROESSE = [1, 1.08, 1.2];                             // entwickelte Freunde sind im Riff etwas größer
-const riffBasis = it => (it.kind === 'fig' ? 17 * STUFENGROESSE[stufeVon(cur(), it.ref) - 1] : it.kind === 'myth' ? MYTH[it.ref].basis : 13) * it.s;     // Breite in Einheiten (Prozent einer Kachel)
+const riffBasis = it => (it.kind === 'fig' ? 17 * STUFENGROESSE[stufeVon(cur(), it.ref) - 1] : it.kind === 'myth' ? MYTH[it.ref].basis : ((DEKO[it.ref] && DEKO[it.ref].breit) || 13)) * it.s;     // Breite in Einheiten (Prozent einer Kachel)
 const riffLeft = (x, W) => `calc(${+(x - W.minX).toFixed(2)} * var(--u))`, riffTop = y => `calc(${+y.toFixed(2)} * var(--v))`;
 function riffItemHtml(it, W) {
   const sel = V.p.sel === it.id;
   const myth = it.kind === 'myth' ? MYTH[it.ref] : null, svg = it.kind === 'fig' ? figSvg(it.ref) : myth ? mythSvg(it.ref) : dekoSvg(it.ref);
   const a = LEBEN.ag.get(it.id);
-  return `<div class="ritem ${it.kind} ${it.kind === 'deko' ? 'd-' + it.ref : ''} ${myth ? 'm-' + it.ref + (myth.wesen ? ' wesen' : '') : ''} ${sel ? 'gew' : ''}" data-id="${it.id}" style="${myth ? '--mg:' + myth.glow + ';' : ''}left:${riffLeft(it.x, W)};top:${riffTop(it.y)};width:calc(${riffBasis(it)} * var(--u));z-index:${Math.round((it.y + (a ? a.oy : 0)) * 10)};--dl:${(hashStr(it.id) % 30) / 10}s"><div class="swim"${a ? ` style="transform:${riffTransform(a)}"` : ''}><div class="dr"><div class="fl" style="transform:${it.flip ? 'scaleX(-1)' : 'none'}"><div class="fx">${svg}</div></div></div></div></div>`;
+  return `<div class="ritem ${it.kind} ${it.kind === 'deko' ? 'd-' + it.ref + (riffKulisse(it) ? ' kulisse' : '') : ''} ${myth ? 'm-' + it.ref + (myth.wesen ? ' wesen' : '') : ''} ${sel ? 'gew' : ''}" data-id="${it.id}" style="${myth ? '--mg:' + myth.glow + ';' : ''}left:${riffLeft(it.x, W)};top:${riffTop(it.y)};width:calc(${riffBasis(it)} * var(--u));z-index:${riffZ(it, it.y + (a ? a.oy : 0))};--dl:${(hashStr(it.id) % 30) / 10}s"><div class="swim"${a ? ` style="transform:${riffTransform(a)}"` : ''}><div class="dr"><div class="fl" style="transform:${it.flip ? 'scaleX(-1)' : 'none'}"><div class="fx">${svg}</div></div></div></div></div>`;
 }
 const werkzeugTop = it => clamp(riffSicht(it).y - riffBasis(it) * RIFF.ratio - 11, 2, riffWelt(cur()).h - 22);
 function lagerHtml(u) {
@@ -325,7 +331,7 @@ function riffNach() {
   const bewege = () => {
     const p = pos(last), x = clamp(p.x - drag.dx, W.minX + 4, W.minX + W.w - 4), y = clamp(p.y - drag.dy, 22, W.h - 1);
     drag.it.x = x; drag.it.y = y;
-    drag.el.style.left = riffLeft(x, W); drag.el.style.top = riffTop(y); drag.el.style.zIndex = Math.round(y * 10);
+    drag.el.style.left = riffLeft(x, W); drag.el.style.top = riffTop(y); drag.el.style.zIndex = riffZ(drag.it, y);
   };
   const lauf = () => {                                            // am Rand festhalten scrollt die Ansicht mit
     if (!drag || !drag.moved) return;
@@ -335,7 +341,7 @@ function riffNach() {
     drag.raf = requestAnimationFrame(lauf);
   };
   b.addEventListener('pointerdown', e => {
-    if (e.target.closest('.werkzeug, .fragezeichen, .ereignisstern')) return;
+    if (e.target.closest('.werkzeug, .fragezeichen, .ereignisstern, .adventsgeschenk')) return;
     const el = e.target.closest('.ritem');
     if (!el) {                                                    // leeres Wasser: Touch scrollt von selbst, mit der Maus ziehen wir die Ansicht
       if (LEBEN.futterModus) { lebenFutterStreuen(pos(e)); return; }
@@ -372,8 +378,8 @@ function riffNach() {
   b.addEventListener('pointerup', ende); b.addEventListener('pointercancel', ende);
   b.addEventListener('click', e => {                              // Klick ins leere Wasser: Auswahl aufheben (ein Scrollen mit dem Finger löst keinen Klick aus)
     if (nachKlick) { nachKlick = false; return; }
-    if (!e.target.closest('.ritem, .werkzeug, .fragezeichen, .ereignisstern') && !LEBEN.futterModus && !V.p.sel) lebenLocken(pos(e));      // Tipp ins Wasser: Ringwelle, die nächsten Freunde schauen vorbei
-    if (!e.target.closest('.ritem, .werkzeug, .fragezeichen, .ereignisstern') && V.p.sel) { V.p.sel = null; render(); }
+    if (!e.target.closest('.ritem, .werkzeug, .fragezeichen, .ereignisstern, .adventsgeschenk') && !LEBEN.futterModus && !V.p.sel) lebenLocken(pos(e));      // Tipp ins Wasser: Ringwelle, die nächsten Freunde schauen vorbei
+    if (!e.target.closest('.ritem, .werkzeug, .fragezeichen, .ereignisstern, .adventsgeschenk') && V.p.sel) { V.p.sel = null; render(); }
   });
   lebenStart();
 }
@@ -403,8 +409,8 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && RIFF.vol
 AKT.riffAlles = () => { RIFF.alles = !RIFF.alles; render(); };
 AKT.riffNimm = el => { const it = riffSetze(el.dataset.k, el.dataset.v); V.p.sel = it.id; TON.spiel('tap'); sichere(); render(); };
 const riffSel = () => { const u = cur(); return u.riff.items.find(i => i.id === V.p.sel); };
-AKT.riffKlein = () => { const it = riffSel(); if (it) { it.s = clamp(it.s - 0.15, 0.5, 2); sichere(); render(); } };
-AKT.riffGross = () => { const it = riffSel(); if (it) { it.s = clamp(it.s + 0.15, 0.5, 2); sichere(); render(); } };
+AKT.riffKlein = () => { const it = riffSel(); if (it) { it.s = clamp(it.s - riffSSchritt(it), riffSMin(it), riffSMax(it)); sichere(); render(); } };
+AKT.riffGross = () => { const it = riffSel(); if (it) { it.s = clamp(it.s + riffSSchritt(it), riffSMin(it), riffSMax(it)); sichere(); render(); } };
 AKT.riffSpiegel = () => { const it = riffSel(); if (it) { it.flip = !it.flip; sichere(); render(); } };
 AKT.riffWeg = () => { const u = cur(); u.riff.items = u.riff.items.filter(i => i.id !== V.p.sel); V.p.sel = null; sichere(); render(); };
 AKT.riffHg = () => {
@@ -415,7 +421,7 @@ AKT.riffHgWahl = el => { cur().riff.bg = el.dataset.v; sichere(); schliesseBlatt
 AKT.laden = () => {
   const u = cur();
   zeigeBlatt(`<h2>Riff-Laden</h2><p class="zeile" style="margin:6px 0 12px"><span class="chip">${PERLE} <b class="zahl">${nf(u.perlen)}</b></span><span class="mut">Perlen verdienst du beim Lernen. Gekauftes kannst du gleich aufstellen oder im Lager aufheben.</span><button class="btn blau klein" data-a="riffWeiter">Mehr Platz im Riff</button></p>
-    <div class="laden">${Object.values(DEKO).sort((a, b) => a.preis - b.preis).map(d => { const frei = dekoFrei(u, d.id); return `<div class="ladenkachel"><div class="b">${dekoSvg(d.id)}</div>${esc(d.name)}${beliebtHtml(d.id)}${u.deko[d.id] ? `<div class="mut" style="font:500 13px Inter">im Besitz: ${u.deko[d.id]}</div>` : ''}<button class="btn gold klein" data-a="kaufen" data-v="${d.id}" ${u.perlen >= d.preis ? '' : 'disabled'}>${PERLE} ${d.preis}</button>${frei > 0 ? `<button class="btn gruen klein" data-a="dekoAufstellen" data-v="${d.id}">Aufstellen (${frei})</button>` : ''}</div>`; }).join('')}</div>`, { breit: 900 });
+    <div class="laden">${Object.values(DEKO).filter(d => !d.saison && dekoOffen(u, d.id)).sort((a, b) => a.preis - b.preis).map(d => { const frei = dekoFrei(u, d.id); return `<div class="ladenkachel"><div class="b">${dekoSvg(d.id)}</div>${esc(d.name)}${u.ladenNeu && u.ladenNeu[d.id] ? '<span class="neuband klein">NEU</span>' : ''}${beliebtHtml(d.id)}${u.deko[d.id] ? `<div class="mut" style="font:500 13px Inter">im Besitz: ${u.deko[d.id]}</div>` : ''}<button class="btn gold klein" data-a="kaufen" data-v="${d.id}" ${u.perlen >= d.preis ? '' : 'disabled'}>${PERLE} ${d.preis}</button>${frei > 0 ? `<button class="btn gruen klein" data-a="dekoAufstellen" data-v="${d.id}">Aufstellen (${frei})</button>` : ''}</div>`; }).join('')}${ladenVorschau(u)}</div>`, { breit: 900 });
 };
 const RICHTUNG = { l: ['←', 'Nach links'], r: ['→', 'Nach rechts'], d: ['↓', 'In die Tiefe'] };
 AKT.riffWeiter = () => {

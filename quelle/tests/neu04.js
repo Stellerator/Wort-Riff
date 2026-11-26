@@ -21,7 +21,7 @@ const check = (n, c, e) => { if (c) ok++; else { bad++; console.log('FEHLER:', n
 
   // ---------- Augen zu bei Nacht ----------
   check('Augen haben Offen- und Zu-Variante', (await ev(`document.querySelectorAll('.ritem.fig .aug .auf').length`)) >= 2 && (await ev(`document.querySelectorAll('.ritem.fig .aug .zu').length`)) >= 2);
-  check('Tagsüber: niemand schläft, Augen offen', (await ev(`document.querySelectorAll('.fx.schlaf').length`)) === 0 && (await ev(`getComputedStyle(document.querySelector('.ritem.fig .aug .zu')).display`)) === 'none');
+  check('Tagsüber: niemand schläft, Augen offen', (await ev(`document.querySelectorAll('.fx.schlaf').length`)) === 0 && (await ev(`getComputedStyle(document.querySelector('.ritem.fig .fx:not(.blink):not(.schlaf) .aug .zu') || document.querySelector('.ritem.fig .aug .zu')).display`)) === 'none');
   await ev(`cur().riff.zeit = 'nacht'; sichere(); gehe('riff');`);
   const schlaeft = await bis(`document.querySelectorAll('.fx.schlaf').length >= 2`, 40000);
   check('Nachts schlafen die Freunde (.schlaf)', schlaeft);

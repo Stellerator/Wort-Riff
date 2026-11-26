@@ -19,6 +19,7 @@ async function oeffne(opt = {}) {
   page.on('console', m => { if (m.type() === 'error') fehler.push('console: ' + m.text()); });
   page.on('dialog', d => d.dismiss());
   await page.evaluateOnNewDocument(h => { if (h) window.__heute = h; }, opt.heute || null);
+  await page.evaluateOnNewDocument(s => { window.__stunde = s; }, opt.stunde == null ? 12 : opt.stunde);   // feste Uhrzeit (Mittag), sonst schläft das Riff abends
   await page.goto(pathToFileURL(path.join(ROOT, HTML)).href);
   await page.waitForFunction('window.__bereit === true', { timeout: 15000 });
   const f = {

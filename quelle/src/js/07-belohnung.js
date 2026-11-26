@@ -249,6 +249,7 @@ function pruefeAbzeichen(u) {
     selten: figIds().some(i => FIG[i].rar === 1 && u.owned[i]), legende: figIds().some(i => FIG[i].rar === 3 && u.owned[i]),
     evo1: Object.values(u.owned).some(o => o.stern >= 3), evo3: Object.values(u.owned).some(o => o.stern >= 5),
     zuhause1: riffWohl(u).length >= 1, zuhause5: riffWohl(u).length >= 5, futter1: (u.stats.futter || 0) >= 1,
+    advent1: (st.advent || 0) >= 1, freunde1: Object.values(u.freundschaft || {}).some(p => p >= FREUNDSCHAFT.freunde), beste1: Object.values(u.freundschaft || {}).some(p => p >= FREUNDSCHAFT.beste),
     ereignis1: (st.ereignisse || 0) >= 1, ereignis3: (st.ereignis3 || 0) >= 1,
     fragen1: (st.riffFragen || 0) >= 1, fragen50: (st.riffFragen || 0) >= 50, fragen250: (st.riffFragen || 0) >= 250,
     probe1: (st.proben || 0) >= 1, probe5: (st.proben || 0) >= 5, paket1: (st.pakete || 0) >= 1,
@@ -315,6 +316,7 @@ function rundeEnde(u, P, sess) {
   sum_.xp += extra.xp; sum_.perlen += extra.perlen;
   const rg = gib(u, { xp: sum_.xp - sess.xp, perlen: sum_.perlen - sess.perlen, perl: sum_.perl, schatz: sum_.schatz });
   sum_.rang = sess.rang || rg;
+  sum_.neuImLaden = freischaltPruefen(u);
   sum_.abzeichen = pruefeAbzeichen(u);
   sichere();
   return sum_;
@@ -340,7 +342,7 @@ function projekteAbschliessen(u) {
 function dekoKaufen(u, id) {
   const d = DEKO[id];
   if (!d || u.perlen < d.preis) return false;
-  u.perlen -= d.preis; u.deko[id] = (u.deko[id] || 0) + 1; (u.dekoNeu = u.dekoNeu || {})[id] = true; sichere();
+  u.perlen -= d.preis; u.deko[id] = (u.deko[id] || 0) + 1; if (u.ladenNeu) delete u.ladenNeu[id]; (u.dekoNeu = u.dekoNeu || {})[id] = true; sichere();
   return true;
 }
 // ---------- Riff-Erweiterungen ----------

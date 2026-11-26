@@ -294,6 +294,7 @@ function rundeFertig(abbruch) {
   TON.spiel(erg.perfekt ? 'ziel' : 'fertig');
   if (!abbruch) FX.konfetti(erg.perfekt ? 110 : 60);
   gehe('ergebnis');
+  (erg.neuImLaden || []).forEach((id, i) => setTimeout(() => toast(`Neu im Riff-Laden: ${DEKO[id].name}!`, 'riff', 3800), 1800 + i * 1200));
   if (erg.rang) setTimeout(() => TON.spiel('rang'), 900);
   setTimeout(() => erg.abzeichen.length && TON.spiel('selten'), 1300);
 }
